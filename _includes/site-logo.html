@@ -1,0 +1,42 @@
+{%- comment -%}
+  The logo: your name written as an HTML tag, <strong>VanilleAys</strong>.
+  Each click switches to the next tag, and the name takes on that tag's style
+  (styles under .site-title in _sass/portfolio.scss). Used in the header, and
+  on the home page above the intro.
+{%- endcomment -%}
+<a class="site-title" rel="author" href="{{ "/" | relative_url }}" aria-label="{{ site.title | escape }}" data-tag="strong"><span class="tag" aria-hidden="true">&lt;<span class="tag-name">strong</span>&gt;</span><span class="site-name">{{ site.title | escape }}</span><span class="tag" aria-hidden="true">&lt;/<span class="tag-name">strong</span>&gt;</span></a>
+<script>
+  // Each click on the logo shows the next tag. On the home page the click
+  // only switches the tag; elsewhere it also goes home as usual. The tag is
+  // remembered while the browser tab stays open, so it carries over.
+  (function () {
+    var tags = ["strong", "em", "s", "u", "light", "mark", "code"];
+    var title = document.currentScript.previousElementSibling;
+    var names = title.querySelectorAll(".tag-name");
+    var index = 0;
+    try { index = Math.max(0, tags.indexOf(sessionStorage.getItem("site-title-tag"))); } catch (e) {}
+
+    function show() {
+      title.setAttribute("data-tag", tags[index]);
+      for (var i = 0; i < names.length; i++) names[i].textContent = tags[index];
+    }
+    show();
+
+    title.addEventListener("click", function (event) {
+      index = (index + 1) % tags.length;
+      try { sessionStorage.setItem("site-title-tag", tags[index]); } catch (e) {}
+      if (location.pathname === new URL(title.href).pathname) {
+        event.preventDefault();
+        show();
+      }
+    });
+
+    // The italic font is a separate file: start loading it once the pointer
+    // or keyboard reaches the logo, so <em> is ready by the time it shows.
+    function loadItalic() {
+      if (document.fonts) document.fonts.load('italic 400 1em "Cascadia Mono"');
+    }
+    title.addEventListener("pointerenter", loadItalic, { once: true });
+    title.addEventListener("focus", loadItalic, { once: true });
+  })();
+</script>

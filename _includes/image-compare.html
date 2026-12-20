@@ -1,0 +1,25 @@
+{%- comment -%}
+  Before/after image slider. Drag the vertical line (or use the arrow keys)
+  to compare two images of the same size. Usage in a page or project:
+
+  {% include image-compare.html
+     before="/assets/images/before.png"
+     after="/assets/images/after.png"
+     before_label="Before"
+     after_label="After"
+     alt="Short description of what the two images show"
+     caption="Optional text under the slider" %}
+{%- endcomment -%}
+<figure class="image-compare">
+  <div class="image-compare-frame" style="--pos: 50%">
+    <img class="image-compare-after" src="{{ include.after | relative_url }}" alt="{{ include.alt | escape }}">
+    <img class="image-compare-before" src="{{ include.before | relative_url }}" alt="">
+    <span class="image-compare-label image-compare-label-before">{{ include.before_label | default: "Before" }}</span>
+    <span class="image-compare-label image-compare-label-after">{{ include.after_label | default: "After" }}</span>
+    <input class="image-compare-range" type="range" min="0" max="100" step="0.5" value="50" aria-label="Slide to compare {{ include.before_label | default: 'before' | escape }} with {{ include.after_label | default: 'after' | escape }}" oninput="this.parentNode.style.setProperty('--pos', this.value + '%')">
+    <span class="image-compare-handle" aria-hidden="true"></span>
+  </div>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>

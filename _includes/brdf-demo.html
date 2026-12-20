@@ -1,0 +1,25 @@
+{%- comment -%}
+  Cook-Torrance microfacet demo: a sphere drawn with a WebGL 2 shader, with
+  sliders for roughness and metallic, a menu to show the D, G and F terms on
+  their own, and a light you move by dragging. The script is
+  assets/js/brdf-demo.js and the styles are in _sass/portfolio.scss. Usage in a
+  page or project, on its own line with a blank line above and below:
+
+  {% include brdf-demo.html %}
+{%- endcomment -%}
+<figure class="brdf-demo">
+  <canvas aria-label="A sphere lit with the Cook-Torrance model. Drag to move the light."></canvas>
+  <p class="brdf-demo-fallback" hidden>This demo needs WebGL 2, which your browser doesn't support.</p>
+  <div class="brdf-demo-controls">
+    <label>Roughness <input type="range" name="roughness" min="0.05" max="1" step="0.01" value="0.4"><output>0.40</output></label>
+    <label>Metallic <input type="range" name="metallic" min="0" max="1" step="0.01" value="0"><output>0.00</output></label>
+    <label>Show <select name="view">
+      <option value="0">Full BRDF</option>
+      <option value="1">D: microfacet distribution</option>
+      <option value="2">G: shadowing and masking</option>
+      <option value="3">F: Fresnel</option>
+    </select></label>
+  </div>
+  <figcaption>Drag on the sphere to move the light. Drag past its edge to move the light behind it.</figcaption>
+</figure>
+<script src="{{ '/assets/js/brdf-demo.js' | relative_url }}" defer></script>

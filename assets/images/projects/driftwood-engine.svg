@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <!-- Placeholder image: replace with a screenshot of your project (16:9). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <ellipse cx="640" cy="480" rx="560" ry="210" fill="url(#glow)"/>
+  <g stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2">
+    <line x1="0" y1="480" x2="1280" y2="480"/>
+    <line x1="0" y1="494" x2="1280" y2="494"/>
+    <line x1="0" y1="512" x2="1280" y2="512"/>
+    <line x1="0" y1="536" x2="1280" y2="536"/>
+    <line x1="0" y1="568" x2="1280" y2="568"/>
+    <line x1="0" y1="610" x2="1280" y2="610"/>
+    <line x1="0" y1="664" x2="1280" y2="664"/>
+    <line x1="640" y1="480" x2="-1280" y2="720"/>
+    <line x1="640" y1="480" x2="-640" y2="720"/>
+    <line x1="640" y1="480" x2="0" y2="720"/>
+    <line x1="640" y1="480" x2="320" y2="720"/>
+    <line x1="640" y1="480" x2="640" y2="720"/>
+    <line x1="640" y1="480" x2="960" y2="720"/>
+    <line x1="640" y1="480" x2="1280" y2="720"/>
+    <line x1="640" y1="480" x2="1920" y2="720"/>
+    <line x1="640" y1="480" x2="2560" y2="720"/>
+  </g>
+  <ellipse cx="640" cy="525" rx="150" ry="22" fill="#000" fill-opacity="0.35"/>
+  <g stroke="#a5f3fc" stroke-width="3" stroke-linejoin="round">
+    <polygon points="640,160 761,230 640,300 519,230" fill="#67e8f9" fill-opacity="0.35"/>
+    <polygon points="519,230 640,300 640,440 519,370" fill="#22d3ee" fill-opacity="0.16"/>
+    <polygon points="640,300 761,230 761,370 640,440" fill="#0891b2" fill-opacity="0.3"/>
+  </g>
+  <g fill="#67e8f9">
+    <circle cx="420" cy="180" r="4" fill-opacity="0.7"/>
+    <circle cx="870" cy="140" r="3" fill-opacity="0.5"/>
+    <circle cx="930" cy="300" r="5" fill-opacity="0.6"/>
+    <circle cx="350" cy="340" r="3" fill-opacity="0.5"/>
+    <circle cx="1040" cy="210" r="3" fill-opacity="0.4"/>
+    <circle cx="250" cy="120" r="2" fill-opacity="0.4"/>
+  </g>
+</svg>

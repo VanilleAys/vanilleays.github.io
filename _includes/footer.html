@@ -1,0 +1,7 @@
+{%- comment -%} Replaces the footer of the Minima theme. {%- endcomment -%}
+<footer class="site-footer">
+  <div class="wrapper footer-inner">
+    <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.author | default: site.title | escape }}</p>
+    {% include social-links.html %}
+  </div>
+</footer>

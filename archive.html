@@ -1,0 +1,28 @@
+---
+layout: default
+title: Archive
+permalink: /archive/
+---
+{%- comment -%}
+  Lists everything in _projects/ and _articles/, grouped by year, newest year
+  first. Each row says whether it is a project or an article: see
+  _includes/archive-row.html.
+{%- endcomment -%}
+
+<header class="page-intro">
+  <h1 class="page-title">Archive</h1>
+  <p class="page-lead">Things I've built, and articles that explain the ideas behind them. Projects link to the code, a demo or a download; articles explain one principle at a time.</p>
+</header>
+
+{%- assign items = site.projects | concat: site.articles -%}
+{%- assign years = items | group_by: "year" | sort: "name" | reverse -%}
+{%- for year in years %}
+<section class="archive-year" aria-labelledby="year-{{ year.name }}">
+  <h2 class="archive-year-title" id="year-{{ year.name }}">{{ year.name }}</h2>
+  <div class="project-list">
+    {%- for item in year.items %}
+    {% include archive-row.html item=item %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

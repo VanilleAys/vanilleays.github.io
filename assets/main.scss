@@ -1,0 +1,18 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+// Theme settings. Minima uses these everywhere, so changing a value here
+// restyles the whole site. The portfolio styles below use them too.
+$base-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$text-color:       #16181d;
+$background-color: #fafaf8;
+$brand-color:      #4f46e5; // accent: links, tags, hover states
+$grey-color:       #6b7280;
+$grey-color-light: #e5e7eb;
+$grey-color-dark:  #374151;
+$content-width:    900px;
+$on-laptop:        860px;
+
+@import "minima";    // the theme's own styles
+@import "portfolio"; // _sass/portfolio.scss

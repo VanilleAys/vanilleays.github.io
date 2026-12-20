@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <!-- Placeholder page background: replace with a wide image of your project (16:9).
+       The project text covers the middle, so the left and right sides show most. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08080e"/>
+      <stop offset="1" stop-color="#171726"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0" r="1">
+      <stop offset="0" stop-color="#fffbeb" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fffbeb" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <g id="spectrum">
+      <polygon points="1724,466 1920,420 1920,462 1724,468" fill="#ef4444"/>
+      <polygon points="1724,468 1920,462 1920,504 1724,470" fill="#f97316"/>
+      <polygon points="1724,470 1920,504 1920,546 1724,472" fill="#facc15"/>
+      <polygon points="1724,472 1920,546 1920,588 1724,474" fill="#22c55e"/>
+      <polygon points="1724,474 1920,588 1920,630 1724,476" fill="#3b82f6"/>
+      <polygon points="1724,476 1920,630 1920,672 1724,478" fill="#6366f1"/>
+      <polygon points="1724,478 1920,672 1920,714 1724,480" fill="#a855f7"/>
+    </g>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- An area light, as in a Cornell box, and the paths its light takes -->
+  <rect x="0" y="0" width="560" height="520" fill="url(#lamp)"/>
+  <rect x="150" y="20" width="260" height="14" rx="7" fill="#fffbeb" fill-opacity="0.9"/>
+  <g fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6">
+    <polyline points="200,34 120,260 330,420 210,640 420,820"/>
+    <polyline points="330,34 450,230 300,330 480,560"/>
+    <polyline points="260,34 60,520 250,900"/>
+    <polyline points="1500,90 1600,230 1480,330 1560,400"/>
+    <polyline points="1820,820 1700,900 1860,980"/>
+  </g>
+  <g fill="#cbd5e1" fill-opacity="0.6">
+    <circle cx="120" cy="260" r="4"/>
+    <circle cx="330" cy="420" r="4"/>
+    <circle cx="210" cy="640" r="4"/>
+    <circle cx="450" cy="230" r="4"/>
+    <circle cx="300" cy="330" r="4"/>
+    <circle cx="60" cy="520" r="4"/>
+    <circle cx="1600" cy="230" r="4"/>
+    <circle cx="1480" cy="330" r="4"/>
+    <circle cx="1700" cy="900" r="4"/>
+  </g>
+
+  <!-- Sample noise -->
+  <g fill="#e2e8f0">
+    <circle cx="90" cy="760" r="2" fill-opacity="0.3"/>
+    <circle cx="380" cy="980" r="1.5" fill-opacity="0.35"/>
+    <circle cx="520" cy="700" r="2" fill-opacity="0.25"/>
+    <circle cx="760" cy="80" r="1.5" fill-opacity="0.35"/>
+    <circle cx="1180" cy="1000" r="2" fill-opacity="0.3"/>
+    <circle cx="1400" cy="60" r="1.5" fill-opacity="0.4"/>
+    <circle cx="1460" cy="760" r="2" fill-opacity="0.3"/>
+    <circle cx="1620" cy="1020" r="1.5" fill-opacity="0.35"/>
+    <circle cx="1860" cy="130" r="2" fill-opacity="0.3"/>
+    <circle cx="1880" cy="900" r="1.5" fill-opacity="0.35"/>
+  </g>
+
+  <!-- White light in, a rainbow out -->
+  <polygon points="0,580 0,596 1570,452 1570,448" fill="url(#beam)"/>
+  <use href="#spectrum" filter="url(#blur)" opacity="0.6"/>
+  <use href="#spectrum" opacity="0.85"/>
+  <polygon points="1570,448 1570,452 1724,480 1724,466" fill="#ffffff" fill-opacity="0.75"/>
+  <polygon points="1640,330 1500,572 1780,572" fill="url(#glass)" stroke="#e5e7eb" stroke-opacity="0.7" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="1534,552 1640,368 1746,552" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+</svg>

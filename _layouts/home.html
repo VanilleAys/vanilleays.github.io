@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home page: the logo, the intro (from index.markdown) next to your photo and
+  social links, then featured projects and latest posts. The home page has no
+  header (see _includes/header.html). Replaces the home layout of the Minima
+  theme. The photo comes from `portrait:` in index.markdown, and the social
+  links from _data/social_links.yml.
+{%- endcomment -%}
+
+<section class="hero">
+  <h1 class="home-logo">{% include site-logo.html %}</h1>
+  <div class="hero-body">
+    <div class="hero-lead">
+      {{ content }}
+    </div>
+    <div class="hero-side">
+      {%- if page.portrait %}
+      <img class="hero-portrait" src="{{ page.portrait | relative_url }}" alt="{{ page.portrait_alt | default: 'Photo of me' | escape }}" width="400" height="400">
+      {%- endif %}
+      {% include social-links.html layout="grid" %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="projects">
+  <div class="section-header">
+    <h2 class="section-title">Selected projects</h2>
+    <a class="section-link" href="{{ '/archive/' | relative_url }}">Full archive &rarr;</a>
+  </div>
+  <div class="project-grid">
+    {%- assign featured = site.projects | where_exp: "project", "project.featured" -%}
+    {%- for project in featured %}
+    {% include project-card.html project=project %}
+    {%- endfor %}
+  </div>
+</section>
+
+{%- if site.posts.size > 0 %}
+<section class="home-section">
+  <div class="section-header">
+    <h2 class="section-title">Latest posts</h2>
+  </div>
+  <ul class="post-list-compact">
+    {%- for post in site.posts limit: 3 %}
+    <li>
+      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

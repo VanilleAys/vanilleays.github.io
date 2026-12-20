@@ -1,0 +1,13 @@
+{%- comment -%}
+  Interactive dot product demo: two arrows, a and b, that you can drag, with
+  the sum worked out underneath. The script is assets/js/dot-product.js and
+  the styles are in _sass/portfolio.scss. Usage in a page or project, on its
+  own line with a blank line above and below:
+
+  {% include dot-product.html %}
+{%- endcomment -%}
+<figure class="dot-demo">
+  <svg viewBox="-5 -5 10 10" role="img" aria-label="Two vectors, a and b, that you can drag"></svg>
+  <figcaption class="dot-demo-readout"></figcaption>
+</figure>
+<script src="{{ '/assets/js/dot-product.js' | relative_url }}" defer></script>

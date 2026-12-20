@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <!-- Placeholder image: replace with a diagram or screenshot for your article (16:9). -->
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.6" fill="#d6d3d1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#f8f7f4"/>
+  <rect width="1280" height="720" fill="url(#dots)"/>
+  <path d="M60 560 L130 500 L190 590 L270 470 L330 575 L420 505 L480 600 L560 480 L640 585 L700 505 L800 515 L860 600 L930 470 L1010 570 L1090 560 L1160 485 L1230 560 L1230 720 L60 720 Z" fill="#e2e8f0" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="60" y1="535" x2="1230" y2="535" stroke="#334155" stroke-width="3" stroke-dasharray="12 10" stroke-opacity="0.45"/>
+  <circle cx="140" cy="110" r="38" fill="#f59e0b"/>
+  <path d="M1060 120 Q1130 60 1200 120 Q1130 180 1060 120 Z" fill="#fff" stroke="#334155" stroke-width="5"/>
+  <circle cx="1130" cy="120" r="20" fill="#334155"/>
+    <line x1="-139.9" y1="181.8" x2="84.9" y2="515.1" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="95,530 77.5,520.1 92.4,510" fill="#f59e0b"/>
+  <line x1="95" y1="530" x2="49.4" y2="476.9" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <line x1="95" y1="530" x2="-60.5" y2="385.9" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="-73.7,373.7 -54.4,379.3 -66.7,392.5" fill="#a5b4fc"/>
+    <line x1="140.1" y1="191.8" x2="364.9" y2="525.1" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="375,540 357.5,530.1 372.4,520" fill="#f59e0b"/>
+  <line x1="375" y1="540" x2="332" y2="484.7" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <line x1="375" y1="540" x2="233.9" y2="381.8" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="221.9,368.4 240.6,375.8 227.1,387.8" fill="#a5b4fc"/>
+    <line x1="435.1" y1="196.8" x2="659.9" y2="530.1" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="670,545 652.5,535.1 667.4,525" fill="#f59e0b"/>
+  <line x1="670" y1="545" x2="614" y2="503" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <line x1="670" y1="545" x2="468.1" y2="480.4" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="450.9,474.9 470.8,471.8 465.3,489" fill="#a5b4fc"/>
+    <line x1="515.1" y1="161.8" x2="739.9" y2="495.1" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="750,510 732.5,500.1 747.4,490" fill="#f59e0b"/>
+  <line x1="750" y1="510" x2="757" y2="440.3" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <line x1="750" y1="510" x2="896.7" y2="365.4" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="913.8,348.6 905.2,374 888.3,356.9" fill="#4f46e5"/>
+    <line x1="815.1" y1="216.8" x2="1039.9" y2="550.1" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="1050,565 1032.5,555.1 1047.4,545" fill="#f59e0b"/>
+  <line x1="1050" y1="565" x2="1041.3" y2="495.5" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <line x1="1050" y1="565" x2="1121.7" y2="365.5" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="1127.7,348.5 1130.1,368.5 1113.2,362.4" fill="#a5b4fc"/>
+    <line x1="890.1" y1="174.3" x2="1114.9" y2="507.6" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="1125,522.5 1107.5,512.6 1122.4,502.5" fill="#f59e0b"/>
+  <line x1="1125" y1="522.5" x2="1073.8" y2="474.7" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <line x1="1125" y1="522.5" x2="941.5" y2="416.3" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="925.9,407.3 946,408.5 937,424.1" fill="#a5b4fc"/>
+</svg>

@@ -1,0 +1,1344 @@
+// Portfolio styles, loaded after the Minima theme in assets/main.scss.
+// Colors and sizes come from the settings at the top of that file.
+
+$accent:       $brand-color;
+$accent-soft:  #eef0ff;
+$accent-dark:  #3730a3;
+$border-color: $grey-color-light;
+$border-hover: #cdd1d8;
+$surface:      #ffffff;
+$radius:       14px;
+$prose-width:  700px;
+
+// Cascadia Mono (SIL Open Font License, see assets/fonts/Cascadia_Mono/OFL.txt).
+// The variable fonts hold every weight from 200 to 700 in one file each, for
+// upright and italic text. A browser only downloads a file once text needs it.
+// The addresses are relative to the finished stylesheet, assets/main.css.
+@font-face {
+  font-family: "Cascadia Mono";
+  src: url("fonts/Cascadia_Mono/CascadiaMono-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap; // show the title in the normal font until this one loads
+}
+
+@font-face {
+  font-family: "Cascadia Mono";
+  src: url("fonts/Cascadia_Mono/CascadiaMono-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+%card {
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &,
+  &:visited {
+    color: $text-color;
+  }
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-4px);
+    border-color: $border-hover;
+    box-shadow: 0 20px 40px -20px rgba(17, 24, 39, 0.35);
+
+    img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+%heading-xl {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+
+/**
+ * Base
+ */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.page-content {
+  padding: 0 0 $spacing-unit * 2;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 0.75rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+
+  li {
+    margin: 0;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: $accent-soft;
+    color: $accent-dark;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+}
+
+
+/**
+ * Buttons
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  background: $surface;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &,
+  &:visited {
+    color: $text-color;
+  }
+
+  &:hover {
+    text-decoration: none;
+    border-color: $text-color;
+  }
+}
+
+.button-primary {
+  background: $text-color;
+  border-color: $text-color;
+
+  &,
+  &:visited {
+    color: #fff;
+  }
+
+  &:hover {
+    background: $accent;
+    border-color: $accent;
+  }
+}
+
+.social-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid $border-color;
+    border-radius: 50%;
+    background: $surface;
+    color: $grey-color-dark;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      color: $accent;
+      border-color: $accent;
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+
+/**
+ * Header
+ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 64px;
+  border-top: 0;
+  border-bottom: 1px solid $border-color;
+  background: rgba($background-color, 0.88);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+}
+
+// The title reads like highlighted code: <strong>VanilleAys</strong>. Clicking
+// it switches the tag (_includes/header.html sets data-tag), and the name takes
+// on that tag's style.
+.site-title {
+  font-family: "Cascadia Mono", $base-font-family;
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 64px;
+  white-space: nowrap;
+
+  &,
+  &:visited {
+    color: $text-color;
+  }
+
+  &:hover {
+    text-decoration: none;
+
+    .site-name {
+      color: $accent;
+    }
+  }
+
+  @include media-query($on-palm) {
+    font-size: 0.9375rem; // leaves room for the menu button on small phones
+  }
+
+  // Syntax colours: grey brackets and slash, an accent-coloured tag name.
+  .tag {
+    color: $grey-color;
+  }
+
+  .tag-name {
+    color: $accent;
+  }
+
+  &[data-tag="strong"] .site-name {
+    font-weight: 700;
+  }
+
+  &[data-tag="em"] .site-name {
+    font-style: italic;
+  }
+
+  &[data-tag="s"] .site-name {
+    text-decoration-line: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  &[data-tag="u"] .site-name {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  &[data-tag="light"] .site-name {
+    font-weight: 200;
+  }
+
+  // A box-shadow, unlike padding, colours around the name without moving the
+  // tags next to it.
+  &[data-tag="mark"] .site-name {
+    border-radius: 2px;
+    background: #fef08a;
+    box-shadow: 0 0 0 3px #fef08a;
+  }
+
+  &[data-tag="code"] .site-name {
+    border-radius: 4px;
+    background: #f3f4f6;
+    box-shadow: 0 0 0 3px #f3f4f6, 0 0 0 4px $border-color;
+  }
+}
+
+.site-nav {
+  line-height: 64px;
+
+  .page-link {
+    color: $grey-color-dark;
+    font-weight: 500;
+
+    &:hover {
+      color: $accent;
+      text-decoration: none;
+    }
+  }
+
+  @include media-query($on-palm) {
+    top: 13px;
+    line-height: $base-line-height;
+  }
+}
+
+// The "Boring" switch at the end of the menu. aria-checked="true" means on.
+.boring-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 20px 0 0; // centres the 24px-high switch in the 64px header, level with the links
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: 1px solid $border-color;
+  background: none;
+  color: $grey-color-dark;
+  font: inherit;
+  font-weight: 500;
+  line-height: 24px;
+  vertical-align: top;
+  cursor: pointer;
+
+  &:hover {
+    color: $accent;
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid $accent;
+    outline-offset: 4px;
+  }
+
+  @include media-query($on-palm) {
+    display: flex;
+    justify-content: flex-end;
+    width: calc(100% - 20px);
+    margin: 4px 0 0 20px;
+    padding: 9px 10px 4px;
+    border-top: 1px solid $border-color;
+    border-left: 0;
+  }
+}
+
+.boring-switch-track {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: $grey-color-light;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.2s ease;
+}
+
+.boring-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.boring-switch[aria-checked="true"] {
+  .boring-switch-track {
+    background: $accent;
+  }
+
+  .boring-switch-thumb {
+    transform: translateX(14px);
+  }
+}
+
+
+/**
+ * Home: intro
+ */
+.hero {
+  padding: 56px 0 72px;
+
+  @include media-query($on-palm) {
+    padding: 28px 0 40px;
+  }
+}
+
+// The logo, centred above the intro, a little larger than in the header. The
+// home page has no header, so this is the first thing on the page.
+.home-logo {
+  margin: 0 0 56px;
+  font-size: 1.375rem;
+  line-height: 1.4;
+  text-align: center;
+
+  .site-title {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  @include media-query($on-palm) {
+    margin-bottom: 32px;
+    font-size: 1.0625rem; // keeps <strong>VanilleAys</strong> on one line
+  }
+}
+
+// The intro text on the left, the photo with the social links under it on the
+// right. On phones the photo and links come first, centred.
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 56px;
+
+  @include media-query($on-palm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 220px;
+
+  @include media-query($on-palm) {
+    order: -1;
+    justify-self: center;
+  }
+}
+
+.hero-portrait {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  @include media-query($on-palm) {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+.hero-lead {
+  font-size: 1.2rem;
+  color: $grey-color-dark;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Social links as a grid of three columns, each icon with its name under it.
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+
+  a {
+    flex-direction: column;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    padding: 10px 4px 8px;
+    border-color: transparent;
+    border-radius: 10px;
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+
+    &:hover {
+      border-color: transparent;
+      background: $accent-soft;
+      color: $accent-dark;
+      text-decoration: none;
+    }
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+
+/**
+ * Home: sections
+ */
+.home-section {
+  padding-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid $border-color;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.section-link {
+  font-weight: 600;
+}
+
+.post-list-compact {
+  list-style: none;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid $border-color;
+  }
+
+  .post-meta {
+    min-width: 110px;
+  }
+
+  a {
+    color: $text-color;
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    &:hover {
+      color: $accent;
+      text-decoration: none;
+    }
+  }
+}
+
+
+/**
+ * Project cards (home page)
+ */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+
+  @include media-query($on-palm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  @extend %card;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &:hover .project-card-title {
+    color: $accent;
+  }
+}
+
+.project-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: $border-color;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+}
+
+.project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 20px 22px 24px;
+
+  .tags {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+}
+
+.project-meta {
+  margin: 0;
+  color: $grey-color;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.project-card-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.project-card-summary {
+  margin: 0;
+  color: $grey-color-dark;
+}
+
+
+/**
+ * Projects page
+ */
+.page-intro {
+  max-width: 680px;
+  padding: 72px 0 40px;
+}
+
+.page-title {
+  @extend %heading-xl;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.page-lead {
+  margin: 0;
+  color: $grey-color-dark;
+  font-size: 1.15rem;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-row {
+  @extend %card;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 32px;
+  padding: 18px;
+
+  .project-image {
+    border-radius: 10px;
+  }
+
+  &:hover .project-row-title {
+    color: $accent;
+  }
+
+  @include media-query($on-palm) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.project-row-body {
+  padding-right: 16px;
+}
+
+.project-row-title {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.project-row-summary {
+  margin-bottom: 0.75rem;
+  color: $grey-color-dark;
+}
+
+.project-row-role {
+  margin-bottom: 1rem;
+  color: $grey-color-dark;
+  font-size: 0.9rem;
+
+  strong {
+    color: $text-color;
+  }
+}
+
+
+/**
+ * Archive: projects and articles, grouped by year
+ */
+.archive-year {
+  margin-bottom: 56px;
+}
+
+// The year, with a thin line running to the right of it.
+.archive-year-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: $grey-color;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $border-color;
+  }
+}
+
+.archive-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+// The "Project" or "Article" badge (_includes/kind-badge.html).
+.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.kind-project {
+  background: $accent-soft;
+  color: $accent-dark;
+}
+
+.kind-article {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+
+/**
+ * Project page
+ */
+.project {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  color: $grey-color;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  &:visited {
+    color: $grey-color;
+  }
+
+  &:hover {
+    color: $accent;
+    text-decoration: none;
+  }
+}
+
+.project-header {
+  margin-bottom: 2.5rem;
+}
+
+// A project with `background:` in its front matter shows that image across the
+// whole page. _layouts/project.html adds this layer and passes the image in as
+// --page-bg. The layer stays put while the page scrolls over it.
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1; // behind everything on the page
+  background: #111827 var(--page-bg) center / cover no-repeat; // the colour shows while the image loads
+}
+
+// On a background, the project sits on a solid panel, so the text stays readable
+// whatever the image looks like.
+.project.has-backdrop {
+  margin-top: 32px;
+  padding: 40px 48px 48px;
+  border-radius: $radius;
+  background: $background-color;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+
+  @include media-query($on-palm) {
+    margin-top: 16px;
+    padding: 28px 20px 32px;
+  }
+}
+
+.project-title {
+  @extend %heading-xl;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  margin-bottom: 1rem;
+}
+
+.project-summary {
+  max-width: 680px;
+  margin-bottom: 1.75rem;
+  color: $grey-color-dark;
+  font-size: 1.2rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project-hero {
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 3rem;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  background: $surface;
+
+  > div {
+    padding: 16px 20px;
+    border-left: 1px solid $border-color;
+
+    &:first-child {
+      border-left: 0;
+    }
+  }
+
+  dt {
+    margin-bottom: 0.25rem;
+    color: $grey-color;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  @include media-query($on-palm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > div:nth-child(odd) {
+      border-left: 0;
+    }
+
+    > div:nth-child(n + 3) {
+      border-top: 1px solid $border-color;
+    }
+  }
+}
+
+.project-content {
+  max-width: $prose-width;
+}
+
+.project-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid $border-color;
+
+  a {
+    display: block;
+    padding: 16px 20px;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    background: $surface;
+    font-weight: 700;
+
+    &,
+    &:visited {
+      color: $text-color;
+    }
+
+    &:hover {
+      border-color: $accent;
+      color: $accent;
+      text-decoration: none;
+    }
+  }
+
+  span {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: $grey-color;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pager-next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+
+/**
+ * Text pages (About, blog posts) and project write-ups
+ */
+.post {
+  max-width: $prose-width;
+  margin: 0 auto;
+  padding-top: 72px;
+}
+
+.post-title {
+  @extend %heading-xl;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.post-content {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  h2 {
+    clear: both;
+    margin: 2.75rem 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 2rem 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  ul,
+  ol {
+    margin-left: 1.25rem;
+  }
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+
+  img {
+    border-radius: 10px;
+  }
+
+  figure {
+    margin: 2rem 0;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: $grey-color;
+    text-align: center;
+  }
+
+  .tags {
+    margin: 0 0 1.5rem;
+  }
+}
+
+.post-content .avatar {
+  float: right;
+  width: 180px;
+  height: 180px;
+  margin: 0 0 1.5rem 2rem;
+  border: 4px solid $surface;
+  border-radius: 50%;
+  box-shadow: 0 12px 30px -14px rgba(17, 24, 39, 0.45);
+
+  @include media-query($on-palm) {
+    float: none;
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 0 0 1.5rem;
+  }
+}
+
+.skill-label {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.entry-meta {
+  margin-bottom: 0.5rem;
+  color: $grey-color;
+  font-size: 0.9rem;
+}
+
+
+/**
+ * Before/after image slider (_includes/image-compare.html)
+ */
+.image-compare-frame {
+  --pos: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+  }
+}
+
+// The "before" image lies on top and is cut off at the slider position.
+.image-compare-before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.image-compare-label {
+  position: absolute;
+  top: 12px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.65);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.image-compare-label-before {
+  left: 12px;
+}
+
+.image-compare-label-after {
+  right: 12px;
+}
+
+// An invisible range input covers the whole image: it handles mouse, touch
+// and keyboard input, and its value moves the line through --pos.
+.image-compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+
+  // A thin thumb, so the line lands exactly where you click.
+  &::-webkit-slider-thumb {
+    width: 2px;
+    height: 100vh;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    width: 2px;
+    height: 100vh;
+    border: 0;
+  }
+}
+
+.image-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+
+  // Round knob with arrows in the middle of the line.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 22px no-repeat;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.image-compare-range:focus-visible + .image-compare-handle::after {
+  outline: 3px solid $accent;
+  outline-offset: 2px;
+}
+
+
+/**
+ * Interactive demos: _includes/dot-product.html and _includes/brdf-demo.html
+ */
+.dot-demo,
+.brdf-demo {
+  padding: 1.25rem;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background: $surface;
+}
+
+.dot-demo {
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    touch-action: none; // on phones, dragging moves the arrow instead of the page
+    cursor: crosshair;
+    user-select: none;
+  }
+
+  line {
+    vector-effect: non-scaling-stroke; // widths in px, whatever the size
+    stroke-linecap: round;
+  }
+
+  .grid { stroke: $grey-color-light; stroke-width: 1px; }
+  .axis { stroke: $grey-color; stroke-width: 1.5px; }
+  .vec { stroke-width: 4px; }
+  .vec-a { stroke: $accent; fill: $accent; }
+  .vec-b { stroke: #ea580c; fill: #ea580c; }
+  .shadow { stroke: #ea580c; stroke-width: 10px; opacity: 0.25; }
+  .drop { stroke: $grey-color; stroke-width: 1.5px; stroke-dasharray: 4 4; }
+  .tip, .label { stroke: none; }
+  .label { font-size: 0.7px; font-weight: 700; } // in grid units: 1 unit is one square
+
+  // Two classes, to win over the grey .post-content figcaption style.
+  .dot-demo-readout {
+    margin-top: 0.75rem;
+    color: $text-color;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: pre-wrap; // keeps the spaces before "(angle"
+  }
+}
+
+.brdf-demo {
+  canvas {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    touch-action: none; // on phones, dragging moves the light instead of the page
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  .brdf-demo-fallback {
+    margin: 0;
+    text-align: center;
+  }
+
+  .brdf-demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  input[type="range"] {
+    width: 120px;
+    accent-color: $accent;
+  }
+
+  output {
+    min-width: 2.5em;
+    color: $grey-color;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  select {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    background: $surface;
+    color: $text-color;
+    font: inherit;
+    font-weight: 400;
+  }
+}
+
+
+/**
+ * Embedded Shadertoy shader (_includes/shadertoy.html)
+ */
+.shadertoy-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+
+/**
+ * Math formulas: MathJax, loaded by _includes/head.html on pages with math: true
+ */
+// On small screens, wide formulas scroll sideways instead of widening the page.
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+
+/**
+ * Code
+ */
+// Minima colours .highlight and .highlighter-rouge .highlight itself, so these
+// selectors are a step more specific than Minima's to win over them.
+pre,
+code,
+.highlighter-rouge pre.highlight {
+  background-color: #f3f4f6;
+}
+
+// The highlighter wraps each code block in a square div (a figure for
+// {% highlight %} blocks). Keep it see-through, so only the rounded <pre>
+// inside shows a background.
+.highlighter-rouge div.highlight,
+figure.highlight {
+  background: none;
+}
+
+pre,
+code {
+  border-color: $border-color;
+}
+
+$code-line-height: 1.7;
+$code-max-lines: 8;
+
+pre {
+  padding: 14px 18px;
+  border-radius: 10px;
+  line-height: $code-line-height;
+
+  // Long blocks show about 8 lines and scroll for the rest. The bottom padding
+  // shows the top of the next line, a hint that there is more even where
+  // scrollbars stay hidden (phones, macOS).
+  max-height: $code-max-lines * $code-line-height * 1em;
+  overflow-y: auto;
+  scrollbar-width: thin; // a slim grey scrollbar, not the default bulky one
+  scrollbar-color: $border-hover transparent;
+
+  // Line numbers ({% highlight … linenos %}) put two more <pre>s inside this
+  // one: let only the outer one scroll.
+  pre {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+// Put {: .full-height} on the line after a code block to show all of it,
+// without the 8-line limit.
+.full-height pre {
+  max-height: none;
+}
+
+
+/**
+ * Footer
+ */
+.site-footer {
+  padding: 28px 0;
+  border-top: 1px solid $border-color;
+  background: $background-color; // stays readable over a page background
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  // Minima's .wrapper adds a clearfix element, which flexbox would treat
+  // as a third item and push the icons to the middle.
+  &::after {
+    content: none;
+  }
+}
+
+.footer-copy {
+  margin: 0;
+  color: $grey-color;
+  font-size: 0.9rem;
+}

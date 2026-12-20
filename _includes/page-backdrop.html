@@ -1,0 +1,9 @@
+{%- comment -%}
+  The image from `background:` in the front matter, filling the whole page
+  behind everything. Used by the project and article layouts; this only passes
+  the URL on, and _sass/portfolio.scss draws it.
+{%- endcomment -%}
+{%- if page.background %}
+<div class="page-backdrop" aria-hidden="true"
+     style="--page-bg: url('{{ page.background | relative_url }}')"></div>
+{%- endif %}

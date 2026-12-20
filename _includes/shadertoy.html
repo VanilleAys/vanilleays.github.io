@@ -1,0 +1,17 @@
+{%- comment -%}
+  Embeds a shader published on Shadertoy. The id is the last part of the
+  shader's address: shadertoy.com/view/tsBBWW has the id tsBBWW. The shader
+  starts paused, so it only uses the visitor's GPU once they press play, and
+  the frame loads only when it scrolls near. Usage in a page or project:
+
+  {% include shadertoy.html
+     id="tsBBWW"
+     title="Short description of what the shader shows"
+     caption="Optional text under the shader; HTML links are allowed" %}
+{%- endcomment -%}
+<figure class="shadertoy">
+  <div class="shadertoy-frame">
+    <iframe src="https://www.shadertoy.com/embed/{{ include.id }}?gui=true&amp;paused=true&amp;muted=true" title="{{ include.title | escape }}" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption>{{ include.caption }} <a href="https://www.shadertoy.com/view/{{ include.id }}">View it on Shadertoy</a>.</figcaption>
+</figure>

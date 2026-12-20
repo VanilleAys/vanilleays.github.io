@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <!-- Placeholder page background: replace with a wide image of your project (16:9).
+       The project text covers the middle, so the left and right sides show most. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.3" stop-color="#312e81"/>
+      <stop offset="0.6" stop-color="#be185d"/>
+      <stop offset="0.73" stop-color="#fb923c"/>
+    </linearGradient>
+    <clipPath id="tower">
+      <polygon points="1595,790 1705,790 1685,430 1615,430"/>
+    </clipPath>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Stars -->
+  <g fill="#fef3c7">
+    <circle cx="80" cy="60" r="2" fill-opacity="0.6"/>
+    <circle cx="250" cy="150" r="1.5" fill-opacity="0.45"/>
+    <circle cx="420" cy="70" r="2" fill-opacity="0.5"/>
+    <circle cx="120" cy="290" r="1.5" fill-opacity="0.35"/>
+    <circle cx="700" cy="110" r="2" fill-opacity="0.4"/>
+    <circle cx="1000" cy="50" r="1.5" fill-opacity="0.55"/>
+    <circle cx="1300" cy="140" r="2" fill-opacity="0.4"/>
+    <circle cx="1560" cy="70" r="1.5" fill-opacity="0.6"/>
+    <circle cx="1780" cy="190" r="2" fill-opacity="0.45"/>
+    <circle cx="1880" cy="60" r="1.5" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Setting sun and the lighthouse beams -->
+  <circle cx="330" cy="780" r="150" fill="#fde68a"/>
+  <polygon points="1650,402 0,110 0,520 1650,424" fill="#fef3c7" fill-opacity="0.16"/>
+  <polygon points="1650,404 1920,320 1920,480 1650,420" fill="#fef3c7" fill-opacity="0.12"/>
+
+  <!-- Gulls -->
+  <g fill="none" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1480 300 q11 -10 22 0 q11 -10 22 0"/>
+    <path d="M1540 250 q8 -7 16 0 q8 -7 16 0"/>
+    <path d="M1800 340 q9 -8 18 0 q9 -8 18 0"/>
+    <path d="M180 470 q10 -9 20 0 q10 -9 20 0"/>
+    <path d="M260 420 q7 -6 14 0 q7 -6 14 0"/>
+  </g>
+
+  <!-- Lighthouse on its rock -->
+  <g clip-path="url(#tower)">
+    <rect x="1590" y="420" width="120" height="380" fill="#f8fafc"/>
+    <rect x="1590" y="530" width="120" height="50" fill="#dc2626"/>
+    <rect x="1590" y="650" width="120" height="50" fill="#dc2626"/>
+  </g>
+  <rect x="1625" y="395" width="50" height="38" fill="#fde68a"/>
+  <rect x="1610" y="428" width="80" height="10" fill="#1e1b4b"/>
+  <polygon points="1610,398 1690,398 1650,352" fill="#1e1b4b"/>
+  <path d="M1480 812 Q1540 722 1650 730 Q1770 720 1840 812 Z" fill="#1e1b4b"/>
+
+  <!-- Tide gauge: the sea rises and falls -->
+  <rect x="516" y="610" width="10" height="260" fill="#1e1b4b"/>
+  <g stroke="#1e1b4b" stroke-width="5">
+    <line x1="526" y1="640" x2="546" y2="640"/>
+    <line x1="526" y1="680" x2="540" y2="680"/>
+    <line x1="526" y1="720" x2="546" y2="720"/>
+    <line x1="526" y1="760" x2="540" y2="760"/>
+  </g>
+
+  <!-- Sea -->
+  <rect y="780" width="1920" height="300" fill="#4c1d95"/>
+  <g fill="#fde68a" fill-opacity="0.55">
+    <rect x="200" y="798" width="260" height="6" rx="3"/>
+    <rect x="245" y="818" width="170" height="6" rx="3"/>
+    <rect x="285" y="838" width="90" height="5" rx="2.5"/>
+  </g>
+  <path d="M0 830 Q80 806 160 830 T320 830 T480 830 T640 830 T800 830 T960 830 T1120 830 T1280 830 T1440 830 T1600 830 T1760 830 T1920 830 V1080 H0 Z" fill="#5b21b6"/>
+  <path d="M-80 910 Q20 880 120 910 T320 910 T520 910 T720 910 T920 910 T1120 910 T1320 910 T1520 910 T1720 910 T1920 910 T2120 910 V1080 H-80 Z" fill="#3730a3"/>
+  <path d="M0 1000 Q70 976 140 1000 T280 1000 T420 1000 T560 1000 T700 1000 T840 1000 T980 1000 T1120 1000 T1260 1000 T1400 1000 T1540 1000 T1680 1000 T1820 1000 T1960 1000 V1080 H0 Z" fill="#1e1b4b"/>
+</svg>

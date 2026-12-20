@@ -1,0 +1,21 @@
+# Social links, in this order: under your photo on the home page (three per
+# row, with their names) and in the footer (icons only).
+# `icon` picks the picture: github, itchio, linkedin or email; any other value
+# shows a plain link icon. Jekyll reloads this file by itself, no restart needed.
+#
+# To add your email, for example:
+# - label: Email
+#   url: mailto:you@example.com
+#   icon: email
+
+- label: GitHub
+  url: https://github.com/VanilleAys  # placeholder
+  icon: github
+
+- label: itch.io
+  url: https://your-name.itch.io  # placeholder
+  icon: itchio
+
+- label: LinkedIn
+  url: https://www.linkedin.com/in/your-linkedin-name  # placeholder
+  icon: linkedin

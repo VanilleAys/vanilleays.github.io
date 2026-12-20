@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <!-- Placeholder image: replace with a screenshot of your project (16:9). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d1fae5"/>
+      <stop offset="1" stop-color="#fef9c3"/>
+    </linearGradient>
+    <g id="pine">
+      <polygon points="0,-96 -30,-34 30,-34"/>
+      <polygon points="0,-66 -38,0 38,0"/>
+      <rect x="-5" y="0" width="10" height="14"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="910" cy="220" r="70" fill="#fde047" fill-opacity="0.85"/>
+  <path d="M0 420 L140 300 L260 380 L420 240 L560 360 L700 270 L860 390 L1000 280 L1140 360 L1280 300 V720 H0 Z" fill="#86efac"/>
+  <path d="M0 500 C200 420 360 430 520 480 S860 420 1040 470 S1220 450 1280 440 V720 H0 Z" fill="#22c55e"/>
+  <g fill="#15803d">
+    <use href="#pine" transform="translate(120 478) scale(0.7)"/>
+    <use href="#pine" transform="translate(175 470) scale(0.9)"/>
+    <use href="#pine" transform="translate(610 478) scale(0.8)"/>
+    <use href="#pine" transform="translate(660 474) scale(0.6)"/>
+    <use href="#pine" transform="translate(990 470) scale(0.85)"/>
+  </g>
+  <path d="M0 600 C180 540 340 560 520 590 S880 540 1080 580 S1240 560 1280 555 V720 H0 Z" fill="#15803d"/>
+  <g fill="#14532d">
+    <use href="#pine" transform="translate(290 588) scale(1.15)"/>
+    <use href="#pine" transform="translate(355 596) scale(0.9)"/>
+    <use href="#pine" transform="translate(820 570) scale(1.25)"/>
+    <use href="#pine" transform="translate(895 576) scale(1)"/>
+    <use href="#pine" transform="translate(1185 568) scale(1.1)"/>
+  </g>
+  <path d="M0 680 C240 640 480 660 700 690 S1100 650 1280 660 V720 H0 Z" fill="#052e16"/>
+  <g stroke="#fff" stroke-opacity="0.18" stroke-width="1.5">
+    <line x1="160" y1="0" x2="160" y2="720"/>
+    <line x1="320" y1="0" x2="320" y2="720"/>
+    <line x1="480" y1="0" x2="480" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+    <line x1="800" y1="0" x2="800" y2="720"/>
+    <line x1="960" y1="0" x2="960" y2="720"/>
+    <line x1="1120" y1="0" x2="1120" y2="720"/>
+    <line x1="0" y1="180" x2="1280" y2="180"/>
+    <line x1="0" y1="360" x2="1280" y2="360"/>
+    <line x1="0" y1="540" x2="1280" y2="540"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout for every article in _articles/. An article explains one principle;
+  the details at the top come from its front matter, and the text you write
+  below it becomes {{ content }}. A `background:` image works here too.
+{%- endcomment -%}
+
+{% include page-backdrop.html %}
+
+<article class="project article-page{% if page.background %} has-backdrop{% endif %}">
+  <a class="back-link" href="{{ '/archive/' | relative_url }}">&larr; Archive</a>
+
+  <header class="project-header">
+    <p class="eyebrow">Article &middot; {{ page.year }} &middot; {% include reading-time.html content=content %}</p>
+    <h1 class="project-title">{{ page.title | escape }}</h1>
+    <p class="project-summary">{{ page.description }}</p>
+    {%- if page.topics %}
+    <ul class="tags">
+      {%- for topic in page.topics %}
+      <li>{{ topic }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </header>
+
+  {%- if page.image %}
+  <figure class="project-hero">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+  </figure>
+  {%- endif %}
+
+  <div class="post-content project-content">
+    {{ content }}
+  </div>
+
+  {%- if page.previous or page.next %}
+  <nav class="project-pager" aria-label="More articles">
+    {%- if page.previous %}
+    <a class="pager-prev" href="{{ page.previous.url | relative_url }}"><span>&larr; Previous</span>{{ page.previous.title | escape }}</a>
+    {%- endif %}
+    {%- if page.next %}
+    <a class="pager-next" href="{{ page.next.url | relative_url }}"><span>Next &rarr;</span>{{ page.next.title | escape }}</a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>

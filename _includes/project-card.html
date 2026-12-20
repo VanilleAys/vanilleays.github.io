@@ -1,0 +1,16 @@
+{%- assign project = include.project -%}
+<a class="project-card" href="{{ project.url | relative_url }}">
+  <div class="project-image">
+    <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title | escape }}" loading="lazy">
+  </div>
+  <div class="project-card-body">
+    <p class="project-meta">{{ project.type }} &middot; {{ project.year }}</p>
+    <h3 class="project-card-title">{{ project.title | escape }}</h3>
+    <p class="project-card-summary">{{ project.description }}</p>
+    <ul class="tags">
+      {%- for tool in project.tools limit: 4 %}
+      <li>{{ tool }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</a>

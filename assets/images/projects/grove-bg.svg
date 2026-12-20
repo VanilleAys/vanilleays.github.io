@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <!-- Placeholder page background: replace with a wide image of your project (16:9).
+       The project text covers the middle, so the left and right sides show most. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2118"/>
+      <stop offset="0.45" stop-color="#1a4631"/>
+      <stop offset="0.72" stop-color="#c9a24c"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pine">
+      <polygon points="0,-96 -30,-34 30,-34"/>
+      <polygon points="0,-66 -38,0 38,0"/>
+      <rect x="-5" y="0" width="10" height="14"/>
+    </g>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Height contours, as the terrain tool draws them -->
+  <g fill="none" stroke="#bbf7d0" stroke-opacity="0.14" stroke-width="2" transform="rotate(10 300 220)">
+    <ellipse cx="300" cy="220" rx="70" ry="38"/>
+    <ellipse cx="308" cy="228" rx="145" ry="80"/>
+    <ellipse cx="316" cy="236" rx="225" ry="124"/>
+    <ellipse cx="324" cy="244" rx="310" ry="170"/>
+  </g>
+  <g fill="none" stroke="#bbf7d0" stroke-opacity="0.14" stroke-width="2" transform="rotate(-8 1680 170)">
+    <ellipse cx="1680" cy="170" rx="60" ry="34"/>
+    <ellipse cx="1686" cy="176" rx="125" ry="70"/>
+    <ellipse cx="1692" cy="182" rx="195" ry="108"/>
+    <ellipse cx="1700" cy="190" rx="270" ry="148"/>
+    <ellipse cx="1708" cy="198" rx="350" ry="190"/>
+  </g>
+
+  <!-- Low sun -->
+  <circle cx="1600" cy="560" r="240" fill="url(#sunGlow)"/>
+  <circle cx="1600" cy="560" r="70" fill="#fde68a" fill-opacity="0.9"/>
+
+  <!-- Eroded ridges, far to near -->
+  <path d="M0 720 L140 640 L270 700 L440 590 L600 680 L760 610 L920 690 L1100 570 L1260 660 L1420 600 L1600 670 L1740 610 L1920 650 V1080 H0 Z" fill="#3a7350" fill-opacity="0.85"/>
+  <path d="M0 830 C240 760 460 770 680 810 S1080 750 1320 800 S1700 770 1920 780 V1080 H0 Z" fill="#1d4d31"/>
+  <g fill="#0f3320">
+    <use href="#pine" transform="translate(90 815) scale(0.6)"/>
+    <use href="#pine" transform="translate(150 808) scale(0.8)"/>
+    <use href="#pine" transform="translate(230 812) scale(0.55)"/>
+    <use href="#pine" transform="translate(400 800) scale(0.7)"/>
+    <use href="#pine" transform="translate(1500 805) scale(0.6)"/>
+    <use href="#pine" transform="translate(1560 798) scale(0.8)"/>
+    <use href="#pine" transform="translate(1640 800) scale(0.55)"/>
+    <use href="#pine" transform="translate(1780 790) scale(0.7)"/>
+    <use href="#pine" transform="translate(1850 792) scale(0.6)"/>
+  </g>
+  <path d="M0 920 C260 870 500 890 760 910 S1240 860 1500 895 S1780 875 1920 880 V1080 H0 Z" fill="#0f3320"/>
+  <g fill="#071a10">
+    <use href="#pine" transform="translate(70 915) scale(1.1)"/>
+    <use href="#pine" transform="translate(140 905) scale(1.4)"/>
+    <use href="#pine" transform="translate(230 912) scale(1)"/>
+    <use href="#pine" transform="translate(330 900) scale(1.2)"/>
+    <use href="#pine" transform="translate(470 905) scale(0.9)"/>
+    <use href="#pine" transform="translate(1450 900) scale(1.2)"/>
+    <use href="#pine" transform="translate(1530 896) scale(1)"/>
+    <use href="#pine" transform="translate(1610 890) scale(1.4)"/>
+    <use href="#pine" transform="translate(1700 888) scale(1)"/>
+    <use href="#pine" transform="translate(1790 885) scale(1.3)"/>
+    <use href="#pine" transform="translate(1870 885) scale(1)"/>
+  </g>
+  <path d="M0 1000 C360 970 720 985 1080 1005 S1680 975 1920 980 V1080 H0 Z" fill="#06170e"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <!-- Placeholder image: replace with a screenshot of your project (16:9). -->
+  <defs>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fafaf9"/>
+      <stop offset="1" stop-color="#d6d3d1"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fca5a5"/>
+      <stop offset="0.5" stop-color="#e7e5e4"/>
+      <stop offset="1" stop-color="#86efac"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx="0.38" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#d6d3d1"/>
+      <stop offset="1" stop-color="#78716c"/>
+    </radialGradient>
+    <radialGradient id="light" cx="0.5" cy="0.12" r="0.7">
+      <stop offset="0" stop-color="#fffbeb" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fffbeb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#111118"/>
+  <polygon points="340,60 940,60 790,190 490,190" fill="#e7e5e4"/>
+  <polygon points="340,660 940,660 790,490 490,490" fill="url(#floor)"/>
+  <polygon points="340,660 940,660 790,490 490,490" fill="#e7e5e4" fill-opacity="0.55"/>
+  <polygon points="340,60 490,190 490,490 340,660" fill="url(#left)"/>
+  <polygon points="940,60 790,190 790,490 940,660" fill="url(#right)"/>
+  <rect x="490" y="190" width="300" height="300" fill="url(#back)"/>
+  <polygon points="600,104 680,104 702,134 578,134" fill="#fffbeb"/>
+  <polygon points="662,586 758,586 800,566 712,560" fill="#000" fill-opacity="0.22"/>
+  <polygon points="660,330 750,330 750,580 660,580" fill="#e7e5e4"/>
+  <polygon points="750,330 785,308 785,556 750,580" fill="#a8a29e"/>
+  <polygon points="660,330 695,308 785,308 750,330" fill="#fafaf9"/>
+  <ellipse cx="572" cy="608" rx="66" ry="13" fill="#000" fill-opacity="0.25"/>
+  <circle cx="560" cy="540" r="70" fill="url(#sphere)"/>
+  <rect x="340" y="60" width="600" height="600" fill="url(#light)"/>
+</svg>

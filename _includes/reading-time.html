@@ -1,0 +1,6 @@
+{%- comment -%}
+  Estimated reading time at about 200 words a minute, rounded to the nearest
+  minute and at least 1: {% include reading-time.html content=page.content %}
+{%- endcomment -%}
+{%- assign minutes = include.content | strip_html | number_of_words | plus: 100 | divided_by: 200 | at_least: 1 -%}
+{{ minutes }} min read
