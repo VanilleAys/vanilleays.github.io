@@ -5,6 +5,7 @@ tags: [Computer]
 thumbnail: "#"
 thumbnail_alt: Poop complexity
 date: 2026-12-26
+last_modified_at: 2026-12-26
 ---
 
 <!-- TEST: the graph of the seven types of Big-O. Drawn by assets/articles/big-o/page.js. -->
@@ -44,6 +45,9 @@ The 'n' in the Big-O notation represents the size of the input. Let the input fo
 
 ## O(log n): Logarithmic time complexity
 {: .logarithmic}
+
+## Big-O in practice
+(table with examples of popular algorithms and data structures and their time complexity.)
 
 ## Resources
 
