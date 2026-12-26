@@ -99,7 +99,7 @@ page, so start every rule in `thumbnail.css` with that id. In `thumbnail.js`,
 find the area with `document.getElementById("prism-thumbnail")`.
 
 ```html
-<a class="card project-card" href="/Portfolio/projects/prism/">
+<a class="card project-card" href="/projects/prism/">
   <div class="card-thumbnail" id="prism-thumbnail">   <!-- yours -->
     <img src="…" alt="…">                             <!-- its `thumbnail` -->
   </div>

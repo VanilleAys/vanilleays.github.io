@@ -11,8 +11,10 @@ description: >- # used in search results and link previews
   Game and engine programmer who builds renderers, engines and the tools
   around them.
 
-# GitHub Pages serves this repo at https://<username>.github.io/Portfolio/
-baseurl: "/Portfolio"
+# GitHub Pages serves this repo at https://vanilleays.github.io/, because it is
+# named vanilleays.github.io. With any other name, the site moves to a folder
+# with that name, which then has to go here, such as "/Portfolio".
+baseurl: ""
 url: "https://vanilleays.github.io"  # change if you rename your GitHub account
 
 # Social links (home page and footer) are in _data/social_links.yml.
