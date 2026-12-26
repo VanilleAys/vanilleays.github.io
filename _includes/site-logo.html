@@ -1,10 +1,15 @@
 {%- comment -%}
-  The logo: your name written as an HTML tag, <strong>VanilleAys</strong>.
-  Each click switches to the next tag, and the name takes on that tag's style
-  (styles under .site-title in _sass/portfolio.scss). Used in the header, and
-  on the home page above the intro.
+  The logo: your name written as an HTML tag, <strong>VanilleAys</strong>,
+  linking to the home page. Used at the top left of every page
+  (_includes/site-top.html). Styles under .site-title in _sass/portfolio.scss.
 {%- endcomment -%}
 <a class="site-title" rel="author" href="{{ "/" | relative_url }}" aria-label="{{ site.title | escape }}" data-tag="strong"><span class="tag" aria-hidden="true">&lt;<span class="tag-name">strong</span>&gt;</span><span class="site-name">{{ site.title | escape }}</span><span class="tag" aria-hidden="true">&lt;/<span class="tag-name">strong</span>&gt;</span></a>
+{%- comment -%}
+  Clicking the logo to switch to the next tag (<em>, <s>, <u> and so on), with
+  the name taking on that tag's style. TURNED OFF for now: to bring it back,
+  delete the comment and endcomment lines around the <script>.
+{%- endcomment -%}
+{%- comment -%}
 <script>
   // Each click on the logo shows the next tag. On the home page the click
   // only switches the tag; elsewhere it also goes home as usual. The tag is
@@ -40,3 +45,4 @@
     title.addEventListener("focus", loadItalic, { once: true });
   })();
 </script>
+{%- endcomment -%}

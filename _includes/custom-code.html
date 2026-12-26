@@ -1,0 +1,19 @@
+{%- comment -%}
+  The custom behavior of projects and articles: their own CSS and JavaScript,
+  from their folder, assets/projects/<file-name>/ or assets/articles/<file-name>/.
+  - On the home page: thumbnail.css and thumbnail.js of every project and
+    article, for the image area of its card. The rest of a card is the same
+    for all of them (_includes/item-card.html).
+  - On a project or article page: that one's page.css and page.js.
+  A file that isn't there is skipped, so each one only needs the files it
+  uses. These load after the site's own styles, so their rules win. Included
+  by _includes/head.html; how to write the files: _templates/README.md.
+{%- endcomment -%}
+{%- if page.layout == "home" -%}
+  {%- assign items = site.projects | concat: site.articles -%}
+  {%- for item in items -%}
+    {%- include custom-files.html item=item part="thumbnail" -%}
+  {%- endfor -%}
+{%- elsif page.collection == "projects" or page.collection == "articles" -%}
+  {%- include custom-files.html item=page part="page" -%}
+{%- endif -%}

@@ -1,0 +1,15 @@
+/* PLACEHOLDER: temporary custom behavior for this project's image on the home
+   page, to test that thumbnail.css works. Replace it with your own, or delete
+   it. See _templates/README.md. */
+
+/* The trees sway in the wind. A little larger than its area, so the corners
+   stay filled. */
+#grove-thumbnail img {
+  transform-origin: bottom center;
+  animation: grove-sway 3s ease-in-out infinite;
+}
+
+@keyframes grove-sway {
+  0%, 100% { transform: scale(1.05) skewX(-1.5deg); }
+  50% { transform: scale(1.05) skewX(1.5deg); }
+}

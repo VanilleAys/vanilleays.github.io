@@ -1,0 +1,36 @@
+/* PLACEHOLDER: temporary custom behavior for this project's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* Green, and the trees page.js plants where you click. */
+body {
+  background: #f0fdf4;
+}
+
+.item-title,
+.post-content h2 {
+  color: #166534;
+}
+
+[data-theme="dark"] body {
+  background: #0d1c14;
+}
+
+[data-theme="dark"] .item-title,
+[data-theme="dark"] .post-content h2 {
+  color: #86efac;
+}
+
+.grove-tree {
+  position: absolute;
+  font-size: 32px;
+  line-height: 1;
+  pointer-events: none;
+  animation: grove-grow 2s ease-out forwards;
+}
+
+@keyframes grove-grow {
+  0% { transform: translate(-50%, -100%) scale(0); }
+  20%, 70% { transform: translate(-50%, -100%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -100%) scale(1); opacity: 0; }
+}

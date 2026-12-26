@@ -1,0 +1,17 @@
+/* PLACEHOLDER: temporary custom behavior for this article's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* Graph paper behind the whole page. */
+body {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme="dark"] body {
+  --line: #20242d; /* fainter than the other lines, so the text stays readable */
+  background-color: var(--background);
+}

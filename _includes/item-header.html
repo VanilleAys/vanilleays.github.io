@@ -1,0 +1,34 @@
+{%- comment -%}
+  The top of a project or article page, from its front matter: whether it is
+  a project or an article, the title, the description, and the release and
+  update dates under each other. A project also gets its download and source
+  code buttons. The tags don't show: they are for searching. Used by
+  _layouts/project.html and _layouts/article.html.
+{%- endcomment -%}
+{%- assign is_article = false -%}
+{%- if page.collection == "articles" %}{% assign is_article = true %}{% endif -%}
+<header class="item-header">
+  <p class="item-kind">{% if is_article %}Article{% else %}Project{% endif %}</p>
+  <h1 class="item-title">{{ page.title | escape }}</h1>
+  <p class="item-description">{{ page.description }}</p>
+  <div class="item-dates">
+    <p>Released <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+    {%- if page.last_modified_at %}
+    <p>Updated <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: "%-d %B %Y" }}</time></p>
+    {%- endif %}
+  </div>
+  {%- unless is_article %}
+  <p class="item-links">
+    {%- if page.download %}
+    {%- comment -%}
+      PLACEHOLDER: the size is typed by hand, as download_size in the project's
+      front matter. Later it should be looked up from the download itself.
+    {%- endcomment %}
+    <a class="button" href="{{ page.download }}">Download <span class="download-size">({{ page.download_size | default: "size unknown" | escape }})</span></a>
+    {%- endif %}
+    {%- if page.source %}
+    <a class="button" href="{{ page.source }}">Source code</a>
+    {%- endif %}
+  </p>
+  {%- endunless %}
+</header>

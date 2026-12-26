@@ -1,0 +1,13 @@
+/* PLACEHOLDER: temporary custom behavior for this article's image on the home
+   page, to test that thumbnail.css works. Replace it with your own, or delete
+   it. See _templates/README.md. */
+
+/* A warm light over the picture, which follows the pointer (thumbnail.js moves
+   it). */
+#normal-mapping-thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--light-x, 15%) var(--light-y, 20%), #ffe08a, transparent 45%);
+  mix-blend-mode: multiply;
+}

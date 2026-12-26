@@ -1,0 +1,37 @@
+/* PLACEHOLDER: temporary custom behavior for this project's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* This page is dark in both themes: it gives the theme's colors its own values,
+   and everything that uses them follows. */
+:root {
+  color-scheme: dark;
+  --background: #0b1020;
+  --text: #e5e7eb;
+  --text-soft: #ffffff;
+  --text-faint: #9ca3af;
+  --line: #2d3348;
+  --accent: #a5b4fc;
+  --accent-visited: #a5b4fc;
+}
+
+/* The background image from this folder. */
+body {
+  background: var(--background) url("background.svg") center / cover fixed;
+}
+
+.site-footer {
+  background: var(--background);
+}
+
+.item-title,
+.post-content h2,
+.post-content h3 {
+  color: #fff;
+}
+
+.item-page {
+  padding: 32px;
+  background: rgba(11, 16, 32, 0.92);
+}
+

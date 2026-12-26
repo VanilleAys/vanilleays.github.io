@@ -1,14 +1,111 @@
 // Portfolio styles, loaded after the Minima theme in assets/main.scss.
 // Colors and sizes come from the settings at the top of that file.
+//
+// Every color here follows the theme, light or dark (see "Themes" below).
+//
+// Kept plain on purpose: layout, spacing and type only, with no shadows, hover
+// effects, animations or decorative icons, so you can choose those yourself.
+// A project or article can restyle its own page with a page.css, and the image
+// area of its card with a thumbnail.css (see _templates/README.md).
 
-$accent:       $brand-color;
-$accent-soft:  #eef0ff;
-$accent-dark:  #3730a3;
-$border-color: $grey-color-light;
-$border-hover: #cdd1d8;
-$surface:      #ffffff;
-$radius:       14px;
 $prose-width:  700px;
+
+
+/**
+ * Themes: the "Dark" switch in the menu (_includes/theme.html)
+ */
+// The colors as CSS variables, so the browser can swap them while the page is
+// open. The values are set in assets/main.scss. A project or article can use
+// them in its own CSS, such as color: var(--accent), or change them for its page.
+:root {
+  color-scheme: light; // scrollbars, sliders and menus the browser draws itself
+  --background: #{$background-color};
+  --text: #{$text-color};
+  --text-soft: #{$grey-color-dark};
+  --text-faint: #{$grey-color};
+  --line: #{$grey-color-light};
+  --accent: #{$brand-color};
+  --accent-visited: #251bc3; // links you have been to
+  --code-background: #{$code-color};
+  --code-text: #{$text-color};
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #{$dark-background-color};
+  --text: #{$dark-text-color};
+  --text-soft: #{$dark-grey-color-dark};
+  --text-faint: #{$dark-grey-color};
+  --line: #{$dark-grey-color-light};
+  --accent: #{$dark-brand-color};
+  --accent-visited: #c4a7f5;
+  --code-background: #{$dark-code-color};
+  --code-text: #{$dark-text-color};
+}
+
+// From here on the settings point to those variables, so everything below
+// follows the theme. Sass can't calculate with them: no darken() or lighten().
+$background-color: var(--background);
+$text-color:       var(--text);
+$grey-color-dark:  var(--text-soft);
+$grey-color:       var(--text-faint);
+$grey-color-light: var(--line);
+$border-color:     var(--line);
+$accent:           var(--accent);
+
+// The Minima theme was made with the fixed light colors: these are the parts
+// of it that need to follow the theme too.
+body {
+  background-color: $background-color;
+  color: $text-color;
+}
+
+a {
+  color: $accent;
+
+  &:visited {
+    color: var(--accent-visited);
+  }
+
+  &:hover {
+    color: $text-color;
+  }
+}
+
+blockquote {
+  border-color: $border-color;
+  color: $grey-color;
+}
+
+[data-theme="dark"] table {
+  &,
+  th,
+  td {
+    border-color: $border-color;
+    color: $text-color;
+  }
+
+  th,
+  tr:nth-child(even) {
+    background-color: var(--code-background);
+  }
+}
+
+// Text weights: normal text uses $base-font-weight, bold text $bold-font-weight
+// (both set in assets/main.scss).
+strong,
+b {
+  font-weight: $bold-font-weight;
+}
+
+// Code keeps the regular weight: monospace fonts such as Consolas have no
+// semibold, so they would turn fully bold.
+pre,
+code,
+kbd,
+samp {
+  font-weight: 400;
+}
 
 // Cascadia Mono (SIL Open Font License, see assets/fonts/Cascadia_Mono/OFL.txt).
 // The variable fonts hold every weight from 200 to 700 in one file each, for
@@ -30,125 +127,66 @@ $prose-width:  700px;
   font-display: swap;
 }
 
-%card {
-  background: $surface;
-  border: 1px solid $border-color;
-  border-radius: $radius;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-
-  &,
-  &:visited {
-    color: $text-color;
-  }
-
-  &:hover {
-    text-decoration: none;
-    transform: translateY(-4px);
-    border-color: $border-hover;
-    box-shadow: 0 20px 40px -20px rgba(17, 24, 39, 0.35);
-
-    img {
-      transform: scale(1.03);
-    }
-  }
-}
-
-%heading-xl {
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-}
-
 
 /**
  * Base
  */
-body {
-  -webkit-font-smoothing: antialiased;
-}
-
 h1, h2, h3, h4 {
   line-height: 1.2;
-  letter-spacing: -0.015em;
 }
 
 .page-content {
   padding: 0 0 $spacing-unit * 2;
 }
 
-.eyebrow {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $accent;
-  margin-bottom: 0.75rem;
+// Hidden on screen but still read by screen readers and search engines, such
+// as the "About" heading of the About page.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
+// A list as a plain row of words: the skills on the About page.
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.25rem 0.75rem;
   list-style: none;
   margin: 0;
+  font-size: 0.875rem;
 
   li {
     margin: 0;
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    background: $accent-soft;
-    color: $accent-dark;
-    font-size: 0.78rem;
-    font-weight: 600;
   }
 }
 
-
-/**
- * Buttons
- */
 .button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.2rem;
-  border: 1px solid $border-color;
-  border-radius: 999px;
-  background: $surface;
-  font-size: 0.95rem;
-  font-weight: 600;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid $text-color;
+  background: none;
+  color: $text-color;
+  font: inherit;
   line-height: 1.2;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
-  &,
   &:visited {
     color: $text-color;
   }
 
-  &:hover {
-    text-decoration: none;
-    border-color: $text-color;
+  &:disabled {
+    border-color: $border-color;
+    color: $grey-color;
   }
 }
 
-.button-primary {
-  background: $text-color;
-  border-color: $text-color;
-
-  &,
-  &:visited {
-    color: #fff;
-  }
-
-  &:hover {
-    background: $accent;
-    border-color: $accent;
-  }
-}
-
+// Social links, from _data/social_links.yml: icons in the footer.
 .social-links {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
   list-style: none;
   margin: 0;
 
@@ -160,18 +198,7 @@ h1, h2, h3, h4 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid $border-color;
-    border-radius: 50%;
-    background: $surface;
     color: $grey-color-dark;
-    transition: color 0.2s ease, border-color 0.2s ease;
-
-    &:hover {
-      color: $accent;
-      border-color: $accent;
-    }
   }
 
   svg {
@@ -180,31 +207,101 @@ h1, h2, h3, h4 {
   }
 }
 
-
-/**
- * Header
- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  min-height: 64px;
-  border-top: 0;
-  border-bottom: 1px solid $border-color;
-  background: rgba($background-color, 0.88);
-  backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
+// The search box and filter buttons above the projects and articles on the
+// home page. Its top border is the floor the snow lands on (assets/js/snow.js).
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+    padding-top: 2.5rem;
 }
 
-// The title reads like highlighted code: <strong>VanilleAys</strong>. Clicking
-// it switches the tag (_includes/header.html sets data-tag), and the name takes
-// on that tag's style.
+.filter-search,
+.filter-option {
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border: 1px solid $grey-color;
+    background: none;
+    color: $text-color;
+    font: inherit;
+}
+
+.filter-search {
+    flex: 1;
+    min-width: 0;
+
+    // On phones the search box gets a row of its own, the buttons go below it.
+    @include media-query($on-palm) {
+        flex-basis: 100%;
+    }
+}
+
+.filter-option {
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter-empty {
+    padding: 2rem 0;
+    color: $grey-color;
+    text-align: center;
+}
+
+
+/**
+ * The top of every page: the logo on the left, the menu on the right
+ * (_includes/site-top.html)
+ */
+// On every page but the home page they are in a header. It has no look of its
+// own: this takes away the lines the Minima theme draws around it.
+.site-header {
+  min-height: 0;
+  border: 0;
+}
+
+.site-top {
+  position: relative; // the menu on phones is placed inside this row
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+
+  .site-nav {
+    flex: none;
+
+    @include media-query($on-palm) {
+      right: 0;
+    }
+  }
+}
+
+.site-logo {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.4;
+
+  // Smaller where it wouldn't fit next to the menu, and on phones, where this
+  // keeps <strong>VanilleAys</strong> on one line.
+  @include media-query(700px) {
+    font-size: 1.0625rem;
+  }
+
+  // Leaves room for the menu button on the smallest phones.
+  @include media-query(360px) {
+    font-size: 0.9375rem;
+  }
+}
+
+// The title reads like highlighted code: <strong>VanilleAys</strong>.
 .site-title {
+  float: none;
   font-family: "Cascadia Mono", $base-font-family;
-  font-size: 1.125rem;
+  font-size: inherit; // set by .site-logo
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 64px;
+  line-height: inherit;
   white-space: nowrap;
 
   &,
@@ -214,14 +311,6 @@ h1, h2, h3, h4 {
 
   &:hover {
     text-decoration: none;
-
-    .site-name {
-      color: $accent;
-    }
-  }
-
-  @include media-query($on-palm) {
-    font-size: 0.9375rem; // leaves room for the menu button on small phones
   }
 
   // Syntax colours: grey brackets and slash, an accent-coloured tag name.
@@ -233,6 +322,8 @@ h1, h2, h3, h4 {
     color: $accent;
   }
 
+  // The style of each tag. Only "strong" shows while clicking the logo is
+  // turned off (_includes/site-logo.html).
   &[data-tag="strong"] .site-name {
     font-weight: 700;
   }
@@ -259,15 +350,14 @@ h1, h2, h3, h4 {
   // A box-shadow, unlike padding, colours around the name without moving the
   // tags next to it.
   &[data-tag="mark"] .site-name {
-    border-radius: 2px;
     background: #fef08a;
     box-shadow: 0 0 0 3px #fef08a;
+    color: #16181d; // dark on yellow in both themes
   }
 
   &[data-tag="code"] .site-name {
-    border-radius: 4px;
-    background: #f3f4f6;
-    box-shadow: 0 0 0 3px #f3f4f6, 0 0 0 4px $border-color;
+    background: var(--code-background);
+    box-shadow: 0 0 0 3px var(--code-background);
   }
 }
 
@@ -276,45 +366,45 @@ h1, h2, h3, h4 {
 
   .page-link {
     color: $grey-color-dark;
-    font-weight: 500;
+    font-weight: $base-font-weight;
 
-    &:hover {
+    &.current { // the page you are on
       color: $accent;
-      text-decoration: none;
     }
   }
 
   @include media-query($on-palm) {
     top: 13px;
+    border-color: $border-color;
+    background-color: $background-color;
     line-height: $base-line-height;
+
+    .menu-icon > svg {
+      fill: $grey-color-dark;
+    }
   }
 }
 
-// The "Boring" switch at the end of the menu. aria-checked="true" means on.
-.boring-switch {
+// The "Dark" and "Boring" switches at the end of the menu. aria-checked="true"
+// means on.
+.switch {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 20px 0 0; // centres the 24px-high switch in the 64px header, level with the links
+  margin: 20px 0 0; // centres the 24px-high switch in the 64px row, level with the links
   padding: 0 0 0 20px;
   border: 0;
-  border-left: 1px solid $border-color;
   background: none;
   color: $grey-color-dark;
   font: inherit;
-  font-weight: 500;
+  font-weight: $base-font-weight;
   line-height: 24px;
   vertical-align: top;
   cursor: pointer;
 
-  &:hover {
-    color: $accent;
-  }
-
-  &:focus-visible {
-    border-radius: 4px;
-    outline: 2px solid $accent;
-    outline-offset: 4px;
+  // A line between the links and the switches.
+  &:first-of-type {
+    border-left: 1px solid $border-color;
   }
 
   @include media-query($on-palm) {
@@ -322,24 +412,26 @@ h1, h2, h3, h4 {
     justify-content: flex-end;
     width: calc(100% - 20px);
     margin: 4px 0 0 20px;
-    padding: 9px 10px 4px;
-    border-top: 1px solid $border-color;
-    border-left: 0;
+    padding: 4px 10px;
+
+    &:first-of-type {
+      padding-top: 9px;
+      border-top: 1px solid $border-color;
+      border-left: 0;
+    }
   }
 }
 
-.boring-switch-track {
+.switch-track {
   position: relative;
   flex: none;
   width: 34px;
   height: 20px;
   border-radius: 999px;
   background: $grey-color-light;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
-  transition: background-color 0.2s ease;
 }
 
-.boring-switch-thumb {
+.switch-thumb {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -347,49 +439,40 @@ h1, h2, h3, h4 {
   height: 16px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
 }
 
-.boring-switch[aria-checked="true"] {
-  .boring-switch-track {
+.switch[aria-checked="true"] {
+  .switch-track {
     background: $accent;
   }
 
-  .boring-switch-thumb {
-    transform: translateX(14px);
+  .switch-thumb {
+    left: 16px;
+    background: $background-color; // dark on the light accent of the dark theme
   }
 }
 
 
 /**
- * Home: intro
+ * Home: intro (the text and photo are reused at the top of the About page)
  */
 .hero {
-  padding: 56px 0 72px;
+  padding: 0 0 72px;
+  // Above the snow canvas (.snow-sim), so the snow never covers the intro.
+  position: relative;
+  z-index: 1;
 
   @include media-query($on-palm) {
-    padding: 28px 0 40px;
+    padding-bottom: 40px;
   }
 }
 
-// The logo, centred above the intro, a little larger than in the header. The
-// home page has no header, so this is the first thing on the page.
-.home-logo {
-  margin: 0 0 56px;
-  font-size: 1.375rem;
-  line-height: 1.4;
-  text-align: center;
-
-  .site-title {
-    float: none;
-    font-size: inherit;
-    line-height: inherit;
-  }
+// The room between the logo and menu, and the intro.
+.hero .site-top {
+  margin-bottom: 48px;
 
   @include media-query($on-palm) {
-    margin-bottom: 32px;
-    font-size: 1.0625rem; // keeps <strong>VanilleAys</strong> on one line
+    margin-bottom: 24px;
   }
 }
 
@@ -451,22 +534,9 @@ h1, h2, h3, h4 {
   a {
     flex-direction: column;
     gap: 6px;
-    width: auto;
-    height: auto;
-    padding: 10px 4px 8px;
-    border-color: transparent;
-    border-radius: 10px;
-    background: none;
+    padding: 8px 4px;
     font-size: 0.8125rem;
-    font-weight: 500;
     line-height: 1.2;
-
-    &:hover {
-      border-color: transparent;
-      background: $accent-soft;
-      color: $accent-dark;
-      text-decoration: none;
-    }
   }
 
   svg {
@@ -477,465 +547,375 @@ h1, h2, h3, h4 {
 
 
 /**
- * Home: sections
+ * Home: every project and article as a card (_includes/item-card.html). The
+ * cards all look the same, only what is inside .card-thumbnail is up to the
+ * project or article itself.
  */
 .home-section {
   padding-bottom: 48px;
 }
 
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid $border-color;
-}
-
-.section-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.section-link {
-  font-weight: 600;
-}
-
-.post-list-compact {
-  list-style: none;
-  margin: 0;
-
-  li {
-    display: flex;
-    align-items: baseline;
-    gap: 1.5rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid $border-color;
-  }
-
-  .post-meta {
-    min-width: 110px;
-  }
-
-  a {
-    color: $text-color;
-    font-size: 1.1rem;
-    font-weight: 600;
-
-    &:hover {
-      color: $accent;
-      text-decoration: none;
-    }
-  }
-}
-
-
-/**
- * Project cards (home page)
- */
-.project-grid {
+.cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  gap: 24px;
 
   @include media-query($on-palm) {
     grid-template-columns: 1fr;
   }
-}
 
-.project-card {
-  @extend %card;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-
-  &:hover .project-card-title {
-    color: $accent;
+  // Cards the search box or filters hide (assets/js/home-filter.js).
+  // !important, so no other rule can keep it showing.
+  > [hidden] {
+    display: none !important;
   }
 }
 
-.project-image {
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $border-color;
+
+  &,
+  &:visited {
+    color: $text-color;
+  }
+
+  &:hover {
+    text-decoration: none; // instead of underlining all of the card's text
+  }
+}
+
+// The image area. Nothing in it can show outside it: a project or article can
+// move, animate or draw whatever it wants here without touching the rest of
+// the card. Absolutely positioned things inside are placed from its corners.
+.card-thumbnail {
   aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: $border-color;
+  contain: paint;
 
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
   }
 }
 
-.project-card-body {
+.card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 20px 22px 24px;
-
-  .tags {
-    margin-top: auto;
-    padding-top: 0.5rem;
-  }
+  padding: 16px 20px 20px;
 }
 
-.project-meta {
+.card-meta {
   margin: 0;
   color: $grey-color;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.875rem;
 }
 
-.project-card-title {
+.card-title {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  transition: color 0.2s ease;
 }
 
-.project-card-summary {
+.card-description {
   margin: 0;
-  color: $grey-color-dark;
 }
 
 
 /**
- * Projects page
+ * Project and article pages (_layouts/project.html, _layouts/article.html)
  */
-.page-intro {
-  max-width: 680px;
-  padding: 72px 0 40px;
+.item-page {
+  padding-top: 32px;
 }
 
-.page-title {
-  @extend %heading-xl;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  margin-bottom: 0.75rem;
-}
-
-.page-lead {
-  margin: 0;
-  color: $grey-color-dark;
-  font-size: 1.15rem;
-}
-
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.project-row {
-  @extend %card;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
-  gap: 32px;
-  padding: 18px;
-
-  .project-image {
-    border-radius: 10px;
-  }
-
-  &:hover .project-row-title {
-    color: $accent;
-  }
-
-  @include media-query($on-palm) {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
-.project-row-body {
-  padding-right: 16px;
-}
-
-.project-row-title {
-  margin: 0.25rem 0 0.5rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  transition: color 0.2s ease;
-}
-
-.project-row-summary {
-  margin-bottom: 0.75rem;
-  color: $grey-color-dark;
-}
-
-.project-row-role {
-  margin-bottom: 1rem;
-  color: $grey-color-dark;
-  font-size: 0.9rem;
-
-  strong {
-    color: $text-color;
-  }
-}
-
-
-/**
- * Archive: projects and articles, grouped by year
- */
-.archive-year {
-  margin-bottom: 56px;
-}
-
-// The year, with a thin line running to the right of it.
-.archive-year-title {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-  color: $grey-color;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-
-  &::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: $border-color;
-  }
-}
-
-.archive-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-// The "Project" or "Article" badge (_includes/kind-badge.html).
-.kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem 0.2rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-
-  svg {
-    width: 13px;
-    height: 13px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-}
-
-.kind-project {
-  background: $accent-soft;
-  color: $accent-dark;
-}
-
-.kind-article {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-
-/**
- * Project page
- */
-.project {
-  max-width: 880px;
-  margin: 0 auto;
-  padding-top: 40px;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 2.5rem;
-  color: $grey-color;
-  font-size: 0.9rem;
-  font-weight: 600;
-
-  &:visited {
-    color: $grey-color;
-  }
-
-  &:hover {
-    color: $accent;
-    text-decoration: none;
-  }
-}
-
-.project-header {
+.item-header {
+  max-width: $prose-width;
   margin-bottom: 2.5rem;
 }
 
-// A project with `background:` in its front matter shows that image across the
-// whole page. _layouts/project.html adds this layer and passes the image in as
-// --page-bg. The layer stays put while the page scrolls over it.
-.page-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1; // behind everything on the page
-  background: #111827 var(--page-bg) center / cover no-repeat; // the colour shows while the image loads
+.item-kind {
+  margin-bottom: 0.5rem;
+  color: $grey-color;
 }
 
-// On a background, the project sits on a solid panel, so the text stays readable
-// whatever the image looks like.
-.project.has-backdrop {
-  margin-top: 32px;
-  padding: 40px 48px 48px;
-  border-radius: $radius;
-  background: $background-color;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
-
-  @include media-query($on-palm) {
-    margin-top: 16px;
-    padding: 28px 20px 32px;
-  }
+.item-title {
+  margin-bottom: 0.75rem;
+  font-size: 2.5rem;
+  font-weight: 700;
 }
 
-.project-title {
-  @extend %heading-xl;
-  font-size: clamp(2.2rem, 5vw, 3.25rem);
+.item-description {
   margin-bottom: 1rem;
-}
-
-.project-summary {
-  max-width: 680px;
-  margin-bottom: 1.75rem;
-  color: $grey-color-dark;
   font-size: 1.2rem;
 }
 
-.project-links {
+.item-dates {
+  margin-bottom: 1.5rem;
+  color: $grey-color;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.item-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  margin: 0;
 }
 
-.project-hero {
-  margin: 0 0 1.5rem;
-  overflow: hidden;
-  border: 1px solid $border-color;
-  border-radius: $radius;
-
-  img {
-    display: block;
-    width: 100%;
-  }
+.download-size {
+  color: $grey-color;
 }
 
-.project-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 0 3rem;
-  border: 1px solid $border-color;
-  border-radius: $radius;
-  background: $surface;
-
-  > div {
-    padding: 16px 20px;
-    border-left: 1px solid $border-color;
-
-    &:first-child {
-      border-left: 0;
-    }
-  }
-
-  dt {
-    margin-bottom: 0.25rem;
-    color: $grey-color;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  dd {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  @include media-query($on-palm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    > div:nth-child(odd) {
-      border-left: 0;
-    }
-
-    > div:nth-child(n + 3) {
-      border-top: 1px solid $border-color;
-    }
-  }
-}
-
-.project-content {
+.item-content {
   max-width: $prose-width;
 }
 
-.project-pager {
+// The sources at the end of an article, set like an APA reference list: no
+// bullets, and every line after the first is indented.
+.item-content .resources {
+  margin-left: 0;
+  list-style: none;
+
+  li {
+    margin-bottom: 0.75rem;
+    padding-left: 2rem;
+    text-indent: -2rem;
+    overflow-wrap: anywhere; // long addresses go on to the next line
+  }
+}
+
+// The text and comments, with the chapters on the right. The chapters stay in
+// view while you scroll. On narrower screens they go above the text.
+.item-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 48px;
+  align-items: start;
+
+  @include media-query($on-laptop) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.chapters {
+  position: sticky;
+  top: 24px;
+  font-size: 0.9rem;
+
+  ol {
+    margin: 0 0 0 1.25rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+
+  @include media-query($on-laptop) {
+    position: static;
+    order: -1;
+    margin-bottom: 2rem;
+  }
+}
+
+.chapters-title {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+// Clicking a chapter scrolls to it instead of jumping there: the script in
+// _includes/chapters.html adds this class on the first click. Visitors who
+// turned off animations on their device still get the instant jump.
+@media (prefers-reduced-motion: no-preference) {
+  html.smooth-scroll {
+    scroll-behavior: smooth;
+  }
+}
+
+// Where the scrolling stops: the heading keeps some room above it, level with
+// the chapters (their `top`).
+.item-main h2 {
+  scroll-margin-top: 24px;
+}
+
+// PLACEHOLDER: the comment section (_includes/comments.html). It doesn't work yet.
+.comments {
+  max-width: $prose-width;
   margin-top: 4rem;
   padding-top: 2rem;
   border-top: 1px solid $border-color;
 
-  a {
-    display: block;
-    padding: 16px 20px;
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+.comments-note {
+  color: $grey-color;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  input,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
     border: 1px solid $border-color;
-    border-radius: 12px;
-    background: $surface;
-    font-weight: 700;
-
-    &,
-    &:visited {
-      color: $text-color;
-    }
-
-    &:hover {
-      border-color: $accent;
-      color: $accent;
-      text-decoration: none;
-    }
-  }
-
-  span {
-    display: block;
-    margin-bottom: 0.2rem;
-    color: $grey-color;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .pager-next {
-    grid-column: 2;
-    text-align: right;
+    font: inherit;
   }
 }
 
 
 /**
- * Text pages (About, blog posts) and project write-ups
+ * About: a short resume (_layouts/about.html, details in _data/resume.yml).
+ * The text and photo at the top reuse .hero-body from the home page.
+ */
+.about-page {
+  padding-top: 48px;
+
+  @include media-query($on-palm) {
+    padding-top: 32px;
+  }
+}
+
+.about-intro {
+  margin-bottom: 56px;
+
+  @include media-query($on-palm) {
+    margin-bottom: 40px;
+  }
+}
+
+.about-section {
+  padding: 40px 0;
+  border-top: 1px solid $border-color;
+
+  h2 {
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}
+
+// A label on the left with its value on the right: the summary, the skills
+// and the contact details. On phones each value goes under its label.
+.about-list {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 10px 24px;
+  margin: 0;
+
+  dt {
+    color: $grey-color;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  // The skills, as large as the rest of the text.
+  .tags {
+    font-size: inherit;
+  }
+
+  @include media-query($on-palm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+
+    dd {
+      margin-bottom: 12px;
+    }
+  }
+}
+
+// The experience: a line down the left with a dot at each entry.
+.timeline {
+  margin: 0 0 0 4px;
+  padding: 0;
+  border-left: 1px solid $border-color;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  margin: 0 0 32px;
+  padding-left: 28px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $text-color;
+  }
+}
+
+.timeline-dates {
+  margin: 0;
+  color: $grey-color;
+  font-size: 0.875rem;
+}
+
+.timeline-title {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.timeline-where {
+  margin: 0 0 8px;
+  color: $grey-color-dark;
+}
+
+.timeline-text {
+  max-width: $prose-width;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+
+/**
+ * Text: the 404 page, and the text of projects and articles
  */
 .post {
   max-width: $prose-width;
   margin: 0 auto;
-  padding-top: 72px;
+  padding-top: 32px;
 }
 
 .post-title {
-  @extend %heading-xl;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: 2.5rem;
+  font-weight: 700;
 }
 
 .post-content {
@@ -943,7 +923,6 @@ h1, h2, h3, h4 {
   line-height: 1.7;
 
   h2 {
-    clear: both;
     margin: 2.75rem 0 0.75rem;
     font-size: 1.5rem;
     font-weight: 700;
@@ -964,10 +943,6 @@ h1, h2, h3, h4 {
     margin-bottom: 0.35rem;
   }
 
-  img {
-    border-radius: 10px;
-  }
-
   figure {
     margin: 2rem 0;
   }
@@ -977,39 +952,6 @@ h1, h2, h3, h4 {
     color: $grey-color;
     text-align: center;
   }
-
-  .tags {
-    margin: 0 0 1.5rem;
-  }
-}
-
-.post-content .avatar {
-  float: right;
-  width: 180px;
-  height: 180px;
-  margin: 0 0 1.5rem 2rem;
-  border: 4px solid $surface;
-  border-radius: 50%;
-  box-shadow: 0 12px 30px -14px rgba(17, 24, 39, 0.45);
-
-  @include media-query($on-palm) {
-    float: none;
-    display: block;
-    width: 140px;
-    height: 140px;
-    margin: 0 0 1.5rem;
-  }
-}
-
-.skill-label {
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
-.entry-meta {
-  margin-bottom: 0.5rem;
-  color: $grey-color;
-  font-size: 0.9rem;
 }
 
 
@@ -1020,14 +962,11 @@ h1, h2, h3, h4 {
   --pos: 50%;
   position: relative;
   overflow: hidden;
-  border: 1px solid $border-color;
-  border-radius: 10px;
   user-select: none;
 
   img {
     display: block;
     width: 100%;
-    border-radius: 0;
   }
 }
 
@@ -1042,23 +981,21 @@ h1, h2, h3, h4 {
 
 .image-compare-label {
   position: absolute;
-  top: 12px;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(17, 24, 39, 0.65);
+  top: 8px;
+  padding: 0.1rem 0.4rem;
+  background: rgba(0, 0, 0, 0.6);
   color: #fff;
   font-size: 0.75rem;
-  font-weight: 600;
   line-height: 1.5;
   pointer-events: none;
 }
 
 .image-compare-label-before {
-  left: 12px;
+  left: 8px;
 }
 
 .image-compare-label-after {
-  right: 12px;
+  right: 8px;
 }
 
 // An invisible range input covers the whole image: it handles mouse, touch
@@ -1089,34 +1026,33 @@ h1, h2, h3, h4 {
   }
 }
 
+// The line, with a plain round knob in the middle.
 .image-compare-handle {
   position: absolute;
   top: 0;
   bottom: 0;
   left: var(--pos);
-  width: 3px;
-  margin-left: -1.5px;
+  width: 2px;
+  margin-left: -1px;
   background: #fff;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
   pointer-events: none;
 
-  // Round knob with arrows in the middle of the line.
   &::after {
     content: "";
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 44px;
-    height: 44px;
+    width: 24px;
+    height: 24px;
     transform: translate(-50%, -50%);
+    border: 1px solid #16181d;
     border-radius: 50%;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 22px no-repeat;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    background: #fff;
   }
 }
 
 .image-compare-range:focus-visible + .image-compare-handle::after {
-  outline: 3px solid $accent;
+  outline: 2px solid $accent;
   outline-offset: 2px;
 }
 
@@ -1128,8 +1064,6 @@ h1, h2, h3, h4 {
 .brdf-demo {
   padding: 1.25rem;
   border: 1px solid $border-color;
-  border-radius: 10px;
-  background: $surface;
 }
 
 .dot-demo {
@@ -1163,7 +1097,6 @@ h1, h2, h3, h4 {
     margin-top: 0.75rem;
     color: $text-color;
     font-size: 1rem;
-    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: pre-wrap; // keeps the spaces before "(angle"
   }
@@ -1202,29 +1135,21 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: 600;
   }
 
   input[type="range"] {
     width: 120px;
-    accent-color: $accent;
   }
 
   output {
     min-width: 2.5em;
     color: $grey-color;
-    font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
 
   select {
     padding: 0.3rem 0.5rem;
-    border: 1px solid $border-color;
-    border-radius: 8px;
-    background: $surface;
-    color: $text-color;
     font: inherit;
-    font-weight: 400;
   }
 }
 
@@ -1234,8 +1159,6 @@ h1, h2, h3, h4 {
  */
 .shadertoy-frame {
   aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 10px;
   background: #000;
 
   iframe {
@@ -1267,7 +1190,13 @@ mjx-container[display="true"] {
 pre,
 code,
 .highlighter-rouge pre.highlight {
-  background-color: #f3f4f6;
+  background-color: var(--code-background);
+  color: var(--code-text);
+}
+
+// `Code` inside a link keeps the link's color.
+a code {
+  color: inherit;
 }
 
 // The highlighter wraps each code block in a square div (a figure for
@@ -1297,7 +1226,11 @@ pre {
   max-height: $code-max-lines * $code-line-height * 1em;
   overflow-y: auto;
   scrollbar-width: thin; // a slim grey scrollbar, not the default bulky one
-  scrollbar-color: $border-hover transparent;
+  scrollbar-color: #cdd1d8 transparent;
+
+  [data-theme="dark"] & {
+    scrollbar-color: #4b5260 transparent;
+  }
 
   // Line numbers ({% highlight … linenos %}) put two more <pre>s inside this
   // one: let only the outer one scroll.
@@ -1313,6 +1246,28 @@ pre {
   max-height: none;
 }
 
+// Syntax colors in the dark theme. The light ones come from Minima
+// (minima/_syntax-highlighting.scss), which also makes some of these bold.
+[data-theme="dark"] .highlight {
+  // Comments
+  .c, .cm, .c1, .cs, .cp, .gh, .gu, .go, .gp, .bp, .w { color: #8b93a3; }
+  // Strings
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1 { color: #f0a08c; }
+  .sr, .ss { color: #9fd6a0; }
+  // Numbers
+  .m, .mf, .mh, .mi, .mo, .il { color: #7fd1c7; }
+  // Types, classes and tags
+  .kt, .nc, .nt, .nn { color: #9db8f2; }
+  // Functions, built-ins and exceptions
+  .nf, .ne, .nb { color: #f2c879; }
+  // Variables, constants and attributes
+  .na, .no, .nv, .vc, .vg, .vi, .ni { color: #8fcbe8; }
+  // Errors, and removed and added lines
+  .err, .gr, .gt { background: none; color: #ff8f8f; }
+  .gd, .gd .x { background: #4a2326; color: #ffd9d9; }
+  .gi, .gi .x { background: #1d4029; color: #d6f5dc; }
+}
+
 
 /**
  * Footer
@@ -1320,7 +1275,6 @@ pre {
 .site-footer {
   padding: 28px 0;
   border-top: 1px solid $border-color;
-  background: $background-color; // stays readable over a page background
 }
 
 .footer-inner {
@@ -1341,4 +1295,55 @@ pre {
   margin: 0;
   color: $grey-color;
   font-size: 0.9rem;
+}
+
+// The AI disclaimer: centered, on a line of its own above the rest.
+.footer-disclaimer {
+  flex-basis: 100%;
+  margin: 0;
+  color: $grey-color;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+
+/**
+ * TURNED OFF for now: the snow on the home page, the seasonal particles and
+ * the season button. Their scripts aren't loaded, so these styles do nothing
+ * until they come back (see _layouts/home.html and _includes/head.html).
+ */
+// The falling seasonal particles (assets/js/seasonal-particles.js), behind the
+// page content and never clickable.
+.season-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+// The snow around the home page intro (assets/js/snow.js). It is drawn behind
+// the intro (see .hero), so text, images and icons always stay on top, and
+// clicks go through it. The script sets its size.
+.snow-sim {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+// TEMPORARY: the button that switches seasons, bottom right on every page.
+// Turned on with SHOW_SEASON_BUTTON in assets/js/seasonal-particles.js.
+.season-switcher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  padding: 8px 14px;
+  border: 1px solid $border-color;
+  background: $background-color;
+  color: $grey-color-dark;
+  font: inherit;
+  cursor: pointer;
 }

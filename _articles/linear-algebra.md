@@ -1,12 +1,13 @@
 ---
-# PLACEHOLDER ARTICLE: replace with one of your own.
+# PLACEHOLDER ARTICLE: replace with one of your own. Every field is explained
+# in _templates/article.md.
 title: Linear algebra for games
 description: Vectors, the dot and cross product, and matrices as moves of space. The maths behind almost every line of game and graphics code.
-image: /assets/images/articles/linear-algebra.svg
-image_alt: A grid stretched and sheared by a matrix, with the matrix's two columns drawn as arrows
-order: 1            # position among the articles (previous and next links)
-year: 2024
-topics: [Maths, Vectors, Matrices]
+tags: [Maths, Vectors, Matrices]
+thumbnail: /assets/articles/linear-algebra/thumbnail.svg
+thumbnail_alt: A grid stretched and sheared by a matrix, with the matrix's two columns drawn as arrows
+date: 2026-12-20
+last_modified_at: 2026-12-26
 math: true  # loads MathJax, so the LaTeX formulas below show as math
 ---
 
@@ -74,3 +75,11 @@ Translation needs one trick. A 3 × 3 matrix can't move the origin, so games
 use 4 × 4 matrices and give each vector a fourth component, $$w$$. It is 1 for
 positions, which translation moves, and 0 for directions, which it leaves
 alone.
+
+## Resources
+
+- de Vries, J. (n.d.). *Transformations*. LearnOpenGL. <https://learnopengl.com/Getting-started/Transformations>
+- Lengyel, E. (2016). *Foundations of game engine development: Vol. 1. Mathematics*. Terathon Software LLC. <https://foundationsofgameenginedev.com/>
+- Sanderson, G. [3Blue1Brown]. (2016, August 7). *Linear transformations and matrices \| Chapter 3, Essence of linear algebra* [Video]. YouTube. <https://www.youtube.com/watch?v=kYB8IZa5AuE>
+- Ström, J., Åström, K., & Akenine-Möller, T. (2015). *Immersive linear algebra*. Immersive Math. <https://immersivemath.com/ila/index.html>
+{: .resources}

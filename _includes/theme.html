@@ -1,0 +1,39 @@
+{%- comment -%}
+  Chooses the light or dark theme. It sits in the <head> above the stylesheet,
+  so a page never flashes in the wrong theme first. A visitor gets the theme
+  their device uses, until they flip the "Dark" switch in the menu
+  (_includes/site-nav.html): then their own choice is remembered.
+
+  The theme is the data-theme attribute on <html>, "light" or "dark". The
+  colors that go with it are at the top of _sass/portfolio.scss.
+{%- endcomment -%}
+<script>
+  (function () {
+    var KEY = "portfolio-theme"; // where the browser remembers the choice
+    var device = window.matchMedia("(prefers-color-scheme: dark)");
+    var choice = null; // "light", "dark", or null for whatever the device uses
+
+    function show() {
+      try { choice = localStorage.getItem(KEY); } catch (e) {} // storage can be blocked
+      var dark = choice ? choice === "dark" : device.matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      var toggle = document.getElementById("theme-switch");
+      if (toggle) toggle.setAttribute("aria-checked", dark ? "true" : "false");
+    }
+
+    // For the switch: showTheme("dark") or showTheme("light") remembers that
+    // choice, showTheme() only shows the current one.
+    window.showTheme = function (theme) {
+      if (theme) {
+        choice = theme;
+        try { localStorage.setItem(KEY, theme); } catch (e) {}
+      }
+      show();
+    };
+
+    show();
+    device.addEventListener("change", show);   // the device switched theme
+    window.addEventListener("storage", show);  // the switch was used in another tab
+    window.addEventListener("pageshow", show); // back to a page the browser kept as it was
+  })();
+</script>

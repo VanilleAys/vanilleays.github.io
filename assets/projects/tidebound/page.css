@@ -1,0 +1,27 @@
+/* PLACEHOLDER: temporary custom behavior for this project's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* The sea behind the page. page.js sets --depth from 0 at the top of the page to
+   1 at the bottom, and the water gets darker with it. */
+body {
+  background: hsl(200, 70%, calc(97% - var(--depth, 0) * 14%));
+}
+
+[data-theme="dark"] body {
+  background: hsl(204, 55%, calc(16% - var(--depth, 0) * 9%));
+}
+
+/* A different layout: a banner from this folder above everything, and the
+   details centred. */
+.item-page::before {
+  content: "";
+  display: block;
+  aspect-ratio: 16 / 5;
+  margin-bottom: 24px;
+  background: url("background.svg") center / cover;
+}
+
+.item-header {
+  text-align: center;
+}

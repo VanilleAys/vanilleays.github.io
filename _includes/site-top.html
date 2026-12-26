@@ -1,0 +1,13 @@
+{%- comment -%}
+  The top of every page: the logo on the left (_includes/site-logo.html), the
+  menu on the right (_includes/site-nav.html). The home page puts it inside its
+  intro (_layouts/home.html), every other page in the header
+  (_includes/header.html). On the home page the logo is also the main heading.
+  Styles are under .site-top in _sass/portfolio.scss.
+{%- endcomment -%}
+{%- assign logo_tag = "div" -%}
+{%- if page.layout == "home" %}{% assign logo_tag = "h1" %}{% endif -%}
+<div class="site-top">
+  <{{ logo_tag }} class="site-logo">{% include site-logo.html %}</{{ logo_tag }}>
+  {% include site-nav.html %}
+</div>

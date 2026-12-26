@@ -1,23 +1,16 @@
 ---
-# PLACEHOLDER PROJECT: replace with one of your own.
+# PLACEHOLDER PROJECT: replace with one of your own. Every field is explained
+# in _templates/project.md.
 title: Tidebound
 description: A co-op puzzle platformer about two lighthouse keepers who raise and lower the sea to reach the shore.
-image: /assets/images/projects/tidebound.svg
-image_alt: Lighthouse on a rock at sunset, with waves in front
-background: /assets/images/projects/tidebound-bg.svg  # image behind the whole page (16:9)
-order: 2
-featured: true
-type: Student team project
-year: 2025
-role: Gameplay & tools programmer
-team: 9 developers
-duration: 8 weeks
-tools: [Unreal Engine 5, C++, Blueprints, Perforce]
-links:
-  - label: Play on itch.io
-    url: "#"
-  - label: Watch the trailer
-    url: "#"
+tags: [Unreal Engine 5, C++, Blueprints, Perforce]
+thumbnail: /assets/projects/tidebound/thumbnail.svg
+thumbnail_alt: Lighthouse on a rock at sunset, with waves in front
+date: 2026-12-20
+last_modified_at: 2026-12-26
+download: "#"
+download_size: 1.4 GB  # placeholder
+source: "#"
 ---
 
 ## Overview

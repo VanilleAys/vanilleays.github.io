@@ -1,0 +1,16 @@
+{%- comment -%}
+  Links one project's or article's <part>.css and <part>.js, if they exist:
+  {% include custom-files.html item=page part="page" %}
+  Used by _includes/custom-code.html.
+{%- endcomment -%}
+{%- capture folder %}/assets/{{ include.item.collection }}/{{ include.item.slug }}/{% endcapture -%}
+{%- capture css %}{{ folder }}{{ include.part }}.css{% endcapture -%}
+{%- capture js %}{{ folder }}{{ include.part }}.js{% endcapture -%}
+{%- assign css_file = site.static_files | where: "path", css | first -%}
+{%- assign js_file = site.static_files | where: "path", js | first -%}
+{%- if css_file %}
+  <link rel="stylesheet" href="{{ css | relative_url }}">
+{%- endif -%}
+{%- if js_file %}
+  <script defer src="{{ js | relative_url }}"></script>
+{%- endif -%}

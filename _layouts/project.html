@@ -2,55 +2,21 @@
 layout: default
 ---
 {%- comment -%}
-  Layout for every project in _projects/. The details at the top come from
-  the project's front matter; the text you write below it becomes {{ content }}.
-  A `background:` image in the front matter fills the whole page, behind the
-  project (see _includes/page-backdrop.html).
+  Layout for every project in _projects/: the details from its front matter
+  at the top (_includes/item-header.html), the text you write below the front
+  matter as {{ content }} and the comments, with the chapters to the right of
+  both (_includes/chapters.html). Its own page.css and page.js, if it has
+  them, are loaded too (_includes/custom-code.html).
 {%- endcomment -%}
-
-{% include page-backdrop.html %}
-
-<article class="project{% if page.background %} has-backdrop{% endif %}">
-  <a class="back-link" href="{{ '/archive/' | relative_url }}">&larr; Archive</a>
-
-  <header class="project-header">
-    <p class="eyebrow">{{ page.type }} &middot; {{ page.year }}</p>
-    <h1 class="project-title">{{ page.title | escape }}</h1>
-    <p class="project-summary">{{ page.description }}</p>
-    {%- if page.links %}
-    <div class="project-links">
-      {%- for link in page.links %}
-      <a class="button{% if forloop.first %} button-primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
-      {%- endfor %}
+<article class="item-page project-page">
+  {% include item-header.html %}
+  <div class="item-body">
+    <div class="item-main">
+      <div class="post-content item-content">
+        {{ content }}
+      </div>
+      {% include comments.html %}
     </div>
-    {%- endif %}
-  </header>
-
-  {%- if page.image %}
-  <figure class="project-hero">
-    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
-  </figure>
-  {%- endif %}
-
-  <dl class="project-facts">
-    <div><dt>Role</dt><dd>{{ page.role }}</dd></div>
-    <div><dt>Team</dt><dd>{{ page.team }}</dd></div>
-    <div><dt>Duration</dt><dd>{{ page.duration }}</dd></div>
-    <div><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>
-  </dl>
-
-  <div class="post-content project-content">
-    {{ content }}
+    {% include chapters.html content=content %}
   </div>
-
-  {%- if page.previous or page.next %}
-  <nav class="project-pager" aria-label="More projects">
-    {%- if page.previous %}
-    <a class="pager-prev" href="{{ page.previous.url | relative_url }}"><span>&larr; Previous</span>{{ page.previous.title | escape }}</a>
-    {%- endif %}
-    {%- if page.next %}
-    <a class="pager-next" href="{{ page.next.url | relative_url }}"><span>Next &rarr;</span>{{ page.next.title | escape }}</a>
-    {%- endif %}
-  </nav>
-  {%- endif %}
 </article>

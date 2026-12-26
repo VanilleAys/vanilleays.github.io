@@ -1,12 +1,13 @@
 ---
-# PLACEHOLDER ARTICLE: replace with one of your own.
+# PLACEHOLDER ARTICLE: replace with one of your own. Every field is explained
+# in _templates/article.md.
 title: Entity component system
 description: Building game objects from plain data instead of class hierarchies, and why that makes code both easier to change and faster to run.
-image: /assets/images/articles/entity-component-system.svg
-image_alt: A table of six entities and four component types, where a system picks the entities with both a position and a velocity, next to each component type packed in its own array
-order: 4
-year: 2025
-topics: [Engine architecture, C++, Data-oriented design]
+tags: [Engine architecture, C++, Data-oriented design]
+thumbnail: /assets/articles/entity-component-system/thumbnail.svg
+thumbnail_alt: A table of six entities and four component types, where a system picks the entities with both a position and a velocity, next to each component type packed in its own array
+date: 2026-12-20
+last_modified_at: 2026-12-26
 ---
 
 ## The trouble with hierarchies
@@ -71,3 +72,12 @@ a small game, a few plain classes may be all you need.
 
 My engine, [Driftwood]({% link _projects/driftwood-engine.md %}), is built
 around an ECS.
+
+## Resources
+
+- Caini, M. (2019, March 7). ECS back and forth: Part 2 – Where are my entities? *skypjack on software*. <https://skypjack.github.io/2019-03-07-ecs-baf-part-2/>
+- Mertens, S. (n.d.). *Entity component system FAQ*. GitHub. Retrieved December 25, 2026, from <https://github.com/SanderMertens/ecs-faq>
+- Nystrom, R. (2014a). Component. In *Game programming patterns*. Genever Benning. <https://gameprogrammingpatterns.com/component.html>
+- Nystrom, R. (2014b). Data locality. In *Game programming patterns*. Genever Benning. <https://gameprogrammingpatterns.com/data-locality.html>
+- Unity Technologies. (n.d.). *Archetypes concepts* (Entities 1.0.16). <https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/concepts-archetypes.html>
+{: .resources}

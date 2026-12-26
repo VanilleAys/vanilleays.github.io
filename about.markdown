@@ -1,76 +1,18 @@
 ---
-layout: page
+# The About page: a short resume for people from the industry, linked from
+# the menu at the top right of every page (see header_pages in _config.yml).
+# The layout is _layouts/about.html. The text below the second --- goes at
+# the top, next to your photo. Your details, experience, skills and contact
+# information below it come from _data/resume.yml.
+#
+# The text and photo are a copy of the ones on the home page (index.markdown):
+# changing one doesn't change the other.
+layout: about
 title: About
 permalink: /about/
+portrait: /assets/images/ayser.jpg  # photo next to the text (square works best)
+portrait_alt: Photo of Ayser Hartgring
 ---
 
-![Portrait of Your Name]({{ "/assets/images/avatar.svg" | relative_url }}){: .avatar}
-
-Hi! I'm **Your Name**, a programmer who loves the technical side of games:
-engines, rendering and the tools that make other developers faster.
-
-I'm in my third year of a game programming degree at Example University, and
-I'm looking for an internship in engine or graphics programming from
-September 2027. Outside of code, you'll find me sketching level ideas,
-bouldering, or taking apart games to see how they work.
-
-## What I do
-
-- **Engine programming:** architecture, entity-component systems, asset
-  pipelines and memory management in modern C++.
-- **Graphics:** real-time rendering with Vulkan and DirectX 12, from
-  shading and lighting to GPU profiling.
-- **Tools:** editors and pipeline tools that save designers and artists time.
-
-## Skills
-
-Languages
-{: .skill-label}
-
-- C++
-- C#
-- HLSL / GLSL
-- Python
-{: .tags}
-
-Graphics & engines
-{: .skill-label}
-
-- Vulkan
-- DirectX 12
-- OpenGL
-- Unreal Engine 5
-- Unity
-{: .tags}
-
-Tools
-{: .skill-label}
-
-- Visual Studio
-- RenderDoc
-- PIX
-- Git & Perforce
-- CMake
-{: .tags}
-
-## Experience
-
-### Programming intern, Example Studio
-Feb 2026 – Jul 2026
-{: .entry-meta}
-
-Worked on the rendering team of an unannounced title: shader permutation
-tooling and a GPU timing overlay used by the whole team.
-
-### Game programming, Example University
-2024 – present
-{: .entry-meta}
-
-Team projects every block, plus self-directed engine and graphics work.
-
-## Get in touch
-
-The best way to reach me is by email at
-[your-email@example.com](mailto:your-email@example.com). You can also find me
-on [GitHub](https://github.com/PacVan1) and
-[LinkedIn](https://www.linkedin.com/in/your-linkedin-name).
+Howdy, I am **Ayser Hartgring**. I have a burning passion for mathematics, science and computers.
+I love putting my knowledge into practice by writing computer programs.

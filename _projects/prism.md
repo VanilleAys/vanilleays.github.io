@@ -1,21 +1,16 @@
 ---
-# PLACEHOLDER PROJECT: replace with one of your own.
+# PLACEHOLDER PROJECT: replace with one of your own. Every field is explained
+# in _templates/project.md.
 title: Prism
 description: A real-time path tracer on the GPU, with a BVH for fast ray queries and temporal denoising for clean images.
-image: /assets/images/projects/prism.svg
-image_alt: A sphere and a box inside a room with one red and one green wall
-background: /assets/images/projects/prism-bg.svg  # image behind the whole page (16:9)
-order: 3
-featured: true
-type: School project
-year: 2025
-role: Solo developer
-team: Solo
-duration: 10 weeks
-tools: [C++, DirectX 12, HLSL, PIX]
-links:
-  - label: Source code
-    url: "#"
+tags: [C++, DirectX 12, HLSL, PIX]
+thumbnail: /assets/projects/prism/thumbnail.svg
+thumbnail_alt: A sphere and a box inside a room with one red and one green wall
+date: 2026-12-20
+last_modified_at: 2026-12-26
+download: "#"
+download_size: 112 MB  # placeholder
+source: "#"
 math: true  # loads MathJax, so the LaTeX formulas below show as math
 ---
 
@@ -37,8 +32,8 @@ graphics card, with images clean enough to move the camera around freely.
 ## Before and after denoising
 
 {% include image-compare.html
-   before="/assets/images/projects/prism-noisy.svg"
-   after="/assets/images/projects/prism.svg"
+   before="/assets/projects/prism/noisy.svg"
+   after="/assets/projects/prism/thumbnail.svg"
    before_label="1 sample per pixel"
    after_label="Denoised"
    alt="The test scene, raw and noisy on one side and denoised on the other"

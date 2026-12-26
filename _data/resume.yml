@@ -1,0 +1,109 @@
+# Your resume on the About page (about.markdown, _layouts/about.html), in the
+# order it appears there. Lines marked "placeholder" are made up: replace them.
+# Jekyll reloads this file by itself, no restart needed.
+
+
+# Summary: a list of facts, each a `label` and a `value`, shown in this order.
+# Add, remove or reorder them freely. An entry with `born:` instead of a
+# value shows your age, worked out from that birthday.
+details:
+  - label: Full name
+    value: Ayser Hartgring
+
+  - label: Age
+    born: 2000-01-01  # placeholder: your birthday, as year-month-day
+
+  - label: Lives in
+    value: City, Country  # placeholder
+
+  - label: Languages
+    value: Dutch, English  # placeholder
+
+  - label: Looking for
+    value: An internship in graphics or engine programming  # placeholder
+
+
+# Experience, as a timeline. Shown in this order, so put the newest first.
+#   kind:     a small word above the title, such as Study, Internship or Job
+#   title:    the study or job title
+#   where:    the school or company
+#   place:    the city (optional)
+#   start:    written as you want it shown, such as Sep 2024
+#   end:      the same; leave it out while it's still going, to show "Present"
+#   text:     a few lines about it, in Markdown (optional)
+experience:
+  - kind: Study
+    title: Name of your current study  # placeholder
+    where: School name  # placeholder
+    place: City, Country  # placeholder
+    start: Sep 2024  # placeholder
+    text: >-
+      Placeholder. A few lines on what you study and what you made there,
+      such as a renderer on the PlayStation 5.
+
+  - kind: Study
+    title: Name of your previous study  # placeholder
+    where: School name  # placeholder
+    place: City, Country  # placeholder
+    start: Sep 2020  # placeholder
+    end: Jul 2024  # placeholder
+    text: >-
+      Placeholder. A few lines on what you learned there.
+
+
+# Skills, in groups. Each group is a name and a list of skills.
+skills:
+  - group: Graphics
+    items:
+      - DirectX 12
+      - Vulkan
+      - OpenGL
+      - Compute shaders
+      - HLSL  # placeholder
+      - GLSL  # placeholder
+
+  - group: Debugging and profiling
+    items:
+      - PIX
+      - RenderDoc
+
+  - group: Languages
+    items:
+      - C++
+      - C
+      - JavaScript
+      - HTML
+      - CSS
+      - Python
+
+  - group: Engines
+    items:
+      - Unreal Engine 5
+      - Unity
+      - GameMaker Studio
+
+  - group: Platforms
+    items:
+      - Windows API
+
+  - group: Tools
+    items:
+      - CMake
+      - Perforce
+      - GitHub
+      - Claude Code
+      - Visual Studio  # placeholder
+
+  - group: Maths
+    items:
+      - Linear algebra
+      - Trigonometry  # placeholder
+
+
+# Contact. The section always starts with your email (`email` in _config.yml)
+# and your links (_data/social_links.yml). Anything you list here comes after
+# them, for example:
+# - label: Phone
+#   value: +31 6 12345678
+#   url: tel:+31612345678
+contact: []

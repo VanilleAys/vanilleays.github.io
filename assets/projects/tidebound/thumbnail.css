@@ -1,0 +1,13 @@
+/* PLACEHOLDER: temporary custom behavior for this project's image on the home
+   page, to test that thumbnail.css works. Replace it with your own, or delete
+   it. See _templates/README.md. */
+
+/* The lighthouse rocks on the waves while the pointer is over the image. */
+#tidebound-thumbnail:hover img {
+  animation: tidebound-rock 1.6s ease-in-out infinite;
+}
+
+@keyframes tidebound-rock {
+  0%, 100% { transform: rotate(-1.5deg) scale(1.08); }
+  50% { transform: rotate(1.5deg) scale(1.08); }
+}

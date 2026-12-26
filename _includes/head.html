@@ -3,15 +3,25 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
+  {% include theme.html %}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {%- comment -%}
+    The seasonal particles that drift down behind every page, with the season
+    button in the bottom right (assets/js/seasonal-particles.js). TURNED OFF
+    for now: to bring them back, move the <script> line out of this comment.
+    <script defer src="{{ "/assets/js/seasonal-particles.js" | relative_url }}"></script>
+  {%- endcomment -%}
+  {%- include custom-code.html -%}
   {%- feed_meta -%}
   {%- if jekyll.environment == 'production' and site.google_analytics -%}
     {%- include google-analytics.html -%}
   {%- endif -%}
   {%- comment -%}
-    Copied from the Minima theme, with MathJax added at the end. MathJax turns
-    LaTeX into formulas: write $$ ... $$ in Markdown (inline in a sentence, or
-    on its own lines for a block), or \( ... \) and \[ ... \] in HTML. It only
+    Copied from the Minima theme, with these added: the light and dark theme
+    (_includes/theme.html), the seasonal particles (turned off, above), the custom CSS and JavaScript of projects and articles
+    (_includes/custom-code.html), and MathJax at the end. MathJax turns LaTeX
+    into formulas: write $$ ... $$ in Markdown (inline in a sentence, or on
+    its own lines for a block), or \( ... \) and \[ ... \] in HTML. It only
     loads on pages with `math: true` in their front matter.
   {%- endcomment -%}
   {%- if page.math %}

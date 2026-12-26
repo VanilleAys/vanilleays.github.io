@@ -1,0 +1,13 @@
+/* PLACEHOLDER: temporary custom behavior for this article's image on the home
+   page, to test that thumbnail.css works. Replace it with your own, or delete
+   it. See _templates/README.md. */
+
+/* The picture glints now and then. */
+#microfacets-thumbnail img {
+  animation: microfacets-glint 2.5s ease-in-out infinite;
+}
+
+@keyframes microfacets-glint {
+  0%, 100% { filter: none; }
+  50% { filter: brightness(1.15) saturate(1.3); }
+}

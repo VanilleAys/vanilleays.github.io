@@ -5,12 +5,25 @@
 // Theme settings. Minima uses these everywhere, so changing a value here
 // restyles the whole site. The portfolio styles below use them too.
 $base-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$base-font-weight: 600;  // normal text (400 is regular, 600 semibold)
+$bold-font-weight: 800;  // bold text, like **this** in Markdown (shows as the heaviest weight on Windows)
 $text-color:       #16181d;
 $background-color: #fafaf8;
-$brand-color:      #4f46e5; // accent: links, tags, hover states
-$grey-color:       #6b7280;
-$grey-color-light: #e5e7eb;
-$grey-color-dark:  #374151;
+$brand-color:      #4f46e5; // accent: links, the tag name in the logo, the current page in the menu
+$grey-color:       #6b7280; // quiet text, such as dates
+$grey-color-light: #e5e7eb; // lines and borders
+$grey-color-dark:  #374151; // softer text, such as the intro
+$code-color:       #f3f4f6; // behind code
+
+// The same colors in the dark theme (the "Dark" switch in the menu).
+$dark-text-color:       #e6e7ea;
+$dark-background-color: #14161b;
+$dark-brand-color:      #a5b4fc;
+$dark-grey-color:       #9198a5;
+$dark-grey-color-light: #2c313b;
+$dark-grey-color-dark:  #c8cdd6;
+$dark-code-color:       #1e2129;
+
 $content-width:    900px;
 $on-laptop:        860px;
 

@@ -1,23 +1,16 @@
 ---
-# PLACEHOLDER PROJECT: replace with one of your own.
+# PLACEHOLDER PROJECT: replace with one of your own. Every field is explained
+# in _templates/project.md.
 title: Grove
 description: A procedural terrain tool that generates landscapes with erosion and fills them with GPU-instanced vegetation.
-image: /assets/images/projects/grove.svg
-image_alt: Layered green hills with pine trees
-background: /assets/images/projects/grove-bg.svg  # image behind the whole page (16:9)
-order: 4
-featured: true
-type: Student team project
-year: 2024
-role: Terrain & rendering programmer
-team: 3 programmers
-duration: 6 weeks
-tools: [C++, OpenGL, Compute shaders, Dear ImGui]
-links:
-  - label: Download for Windows
-    url: "#"  # a file on itch.io or GitHub Releases, for example
-  - label: Source code
-    url: "#"
+tags: [C++, OpenGL, Compute shaders, Dear ImGui]
+thumbnail: /assets/projects/grove/thumbnail.svg
+thumbnail_alt: Layered green hills with pine trees
+date: 2026-12-20
+last_modified_at: 2026-12-26
+download: "#"
+download_size: 38 MB  # placeholder
+source: "#"
 ---
 
 ## Overview

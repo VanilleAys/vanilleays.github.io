@@ -1,0 +1,2 @@
+# Git runs these scripts with sh, which needs Unix line endings, also on Windows.
+.githooks/* text eol=lf

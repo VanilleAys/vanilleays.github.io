@@ -1,6 +1,8 @@
 {%- comment -%} Replaces the footer of the Minima theme. {%- endcomment -%}
 <footer class="site-footer">
   <div class="wrapper footer-inner">
+    {%- comment -%} The AI disclaimer, centered on its own line. Write your text between <p> and </p>. {%- endcomment %}
+    <p class="footer-disclaimer">AI Disclaimer: This website does not contain any AI generated projects and articles. All of them are handwritten and explicitly list their dependencies. The website framework however, is partly generated with AI.</p>
     <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.author | default: site.title | escape }}</p>
     {% include social-links.html %}
   </div>

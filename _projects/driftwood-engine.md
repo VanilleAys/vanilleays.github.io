@@ -1,23 +1,16 @@
 ---
-# PLACEHOLDER PROJECT: replace with one of your own.
+# PLACEHOLDER PROJECT: replace with one of your own. Every field is explained
+# in _templates/project.md.
 title: Driftwood Engine
 description: A C++20 game engine with a Vulkan renderer, an entity-component system and an in-engine editor.
-image: /assets/images/projects/driftwood-engine.svg
-image_alt: Wireframe cube above a glowing grid
-background: /assets/images/projects/driftwood-engine-bg.svg  # image behind the whole page (16:9)
-order: 1            # position on the site (1 = first)
-featured: true      # show on the home page
-type: Personal project
-year: 2026
-role: Solo developer
-team: Solo
-duration: 8 months, ongoing
-tools: [C++20, Vulkan, Dear ImGui, CMake]
-links:
-  - label: Source code
-    url: "#"
-  - label: Watch the demo
-    url: "#"
+tags: [C++20, Vulkan, Dear ImGui, CMake]
+thumbnail: /assets/projects/driftwood-engine/thumbnail.svg
+thumbnail_alt: Wireframe cube above a glowing grid
+date: 2026-12-20
+last_modified_at: 2026-12-26
+download: "#"
+download_size: 64 MB  # placeholder
+source: "#"
 ---
 
 ## Overview
@@ -52,6 +45,3 @@ graph.AddPass("Lighting", [&](PassBuilder& pass) {
 Designing the render graph taught me to think about the GPU as a separate
 machine with its own timeline. Moving barrier placement out of individual
 passes removed a whole class of synchronization bugs.
-
-Metal Gear 1
-Metal Gear Solid

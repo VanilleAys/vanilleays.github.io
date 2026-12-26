@@ -1,0 +1,42 @@
+/* PLACEHOLDER: temporary custom behavior for this project's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* The background image from this folder behind the whole page, with the
+   project on a panel over it. */
+body {
+  background: #111827 url("background.svg") center / cover fixed;
+}
+
+.site-footer {
+  background: var(--background);
+}
+
+/* Light text for the logo and menu, which sit right on the dark background in
+   both themes. On phones the menu is a box in the theme's own color, so its
+   text stays as it is there. */
+.site-title,
+.site-title:visited {
+  color: #fff;
+}
+
+.site-title .tag {
+  color: #d1d5db;
+}
+
+.site-title .tag-name {
+  color: #a5b4fc;
+}
+
+@media (min-width: 601px) {
+  .site-nav .page-link,
+  .switch {
+    color: #fff;
+  }
+}
+
+.item-page {
+  margin-top: 24px;
+  padding: 32px;
+  background: var(--background);
+}

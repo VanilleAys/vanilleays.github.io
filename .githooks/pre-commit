@@ -1,0 +1,76 @@
+#!/bin/sh
+# Keeps the dates of every project and article equal to its commits:
+#   date              "Released": the day the file was first committed
+#   last_modified_at  "Updated":  the day of its latest commit after that
+# Git runs this right before each commit. See _templates/README.md.
+
+# In a merge, the files come in with their dates already set.
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+
+today=$(date +%Y-%m-%d)
+tab=$(printf '\t')
+temp=$(git rev-parse --git-path dates.tmp)
+
+# The day a file was first committed, also if it had another name back then.
+first_commit_date() {
+  path=$1
+  from=HEAD
+  while :; do
+    commit=$(git log --no-renames --diff-filter=A --format=%H "$from" -- "$path" | tail -n 1)
+    old_path=$(git -c core.quotePath=false diff-tree -r -M80% --diff-filter=R --name-status --no-commit-id "$commit" |
+      awk -F '\t' -v path="$path" '$3 == path { print $2 }')
+    [ -n "$old_path" ] || break
+    path=$old_path
+    from=$commit^
+  done
+  git show -s --format=%ad --date=short "$commit"
+}
+
+# Copies a file from input to output with $released and $updated filled in at
+# the top. The text below the front matter is left alone.
+set_dates() {
+  LC_ALL=C awk -v released="$released" -v updated="$updated" '
+    function print_dates() {
+      print "date: " released line_end
+      if (updated != "") print "last_modified_at: " updated line_end
+      printed = 1
+    }
+    NR == 1 { line_end = /\r$/ ? "\r" : ""; in_front_matter = /^(\357\273\277)?---/; print; next }
+    in_front_matter && /^date:/ { if (!printed) print_dates(); next }
+    in_front_matter && /^last_modified_at:/ { next }
+    in_front_matter && /^---/ { if (!printed) print_dates(); in_front_matter = 0 }
+    { print }
+  '
+}
+
+# Every project and article in this commit: added (A), changed (M) or renamed (R).
+git -c core.quotePath=false diff --cached -M80% --diff-filter=AMR --name-status -- _articles _projects |
+while IFS=$tab read -r status file new_name; do
+  released=$today
+  updated=
+  if [ "$status" != A ]; then
+    released=$(first_commit_date "$file")
+    updated=$today
+  fi
+  file=${new_name:-$file}
+  case $file in *.md | *.markdown) ;; *) continue ;; esac
+  if [ -z "$released" ]; then
+    echo "pre-commit: can't find when $file was first committed" >&2
+    exit 1
+  fi
+
+  # The version being committed. Edits that aren't staged stay out of it.
+  mode=$(git ls-files -s -- "$file" | cut -c 1-6)
+  git show ":$file" > "$temp" || exit 1
+  blob=$(set_dates < "$temp" | git hash-object -w --stdin) || exit 1
+  git update-index --cacheinfo "$mode,$blob,$file" || exit 1
+
+  # The file in your folder.
+  if [ -f "$file" ]; then
+    set_dates < "$file" > "$temp" || exit 1
+    cat "$temp" > "$file"
+  fi
+done
+result=$?
+rm -f "$temp"
+exit $result

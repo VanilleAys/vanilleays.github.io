@@ -1,12 +1,13 @@
 ---
-# PLACEHOLDER ARTICLE: replace with one of your own.
+# PLACEHOLDER ARTICLE: replace with one of your own. Every field is explained
+# in _templates/article.md.
 title: Normal mapping
 description: How a flat triangle can look bumpy. Store a surface direction for every pixel in a texture, and light with those instead.
-image: /assets/images/articles/normal-mapping.svg
-image_alt: A flat surface with straight normals and even shading, next to the same surface with normals tilted by a normal map and uneven shading
-order: 2
-year: 2025
-topics: [Rendering, Shaders, Textures]
+tags: [Rendering, Shaders, Textures]
+thumbnail: /assets/articles/normal-mapping/thumbnail.svg
+thumbnail_alt: A flat surface with straight normals and even shading, next to the same surface with normals tilted by a normal map and uneven shading
+date: 2026-12-20
+last_modified_at: 2026-12-26
 ---
 
 ## Lighting only sees the normal
@@ -59,3 +60,12 @@ vec3 perturbNormal(vec3 N, vec3 T, vec3 B, vec2 uv)
   shorter than 1, so normalize after every step that can change their length.
 - **Expecting new silhouettes.** Normal mapping changes the lighting, not the
   shape, so edges stay flat. Parallax mapping or displacement can help there.
+
+## Resources
+
+- Blinn, J. F. (1978). Simulation of wrinkled surfaces. *ACM SIGGRAPH Computer Graphics*, *12*(3), 286–292. <https://doi.org/10.1145/965139.507101>
+- Cohen, J., Olano, M., & Manocha, D. (1998). Appearance-preserving simplification. In *Proceedings of the 25th Annual Conference on Computer Graphics and Interactive Techniques* (pp. 115–122). Association for Computing Machinery. <https://doi.org/10.1145/280814.280832>
+- de Vries, J. (n.d.). *Normal mapping*. LearnOpenGL. <https://learnopengl.com/Advanced-Lighting/Normal-Mapping>
+- Khronos 3D Formats Working Group. (2021). *glTF 2.0 specification* (Version 2.0.1). The Khronos Group. <https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html>
+- Normal map technical details. (2023, December 4). In *Polycount wiki*. <https://wiki.polycount.com/wiki/Normal_Map_Technical_Details>
+{: .resources}

@@ -4,37 +4,39 @@
 # This file is *NOT* reloaded automatically by `bundle exec jekyll serve`:
 # restart the server (Ctrl+C, then run it again) after changing it.
 
-title: VanilleAys                  # your logo: top left in the header, centred on the home page
+title: VanilleAys                  # your logo, at the top left of every page
 author: Ayser Hartgring                 # shown in the footer
-email: ayser.hartgring@gmail.com     # used by the RSS feed; add it to _data/social_links.yml to show it
+email: ayser.hartgring@gmail.com     # used by the RSS feed and the Contact section of the About page
 description: >- # used in search results and link previews
   Game and engine programmer who builds renderers, engines and the tools
   around them.
 
 # GitHub Pages serves this repo at https://<username>.github.io/Portfolio/
 baseurl: "/Portfolio"
-url: "https://pacvan1.github.io"  # change if you rename your GitHub account
+url: "https://vanilleays.github.io"  # change if you rename your GitHub account
 
 # Social links (home page and footer) are in _data/social_links.yml.
 
-# Pages shown in the top navigation, in this order.
+# Pages linked in the menu at the top right of every page, in this order,
+# before the "Boring" switch (_includes/site-nav.html).
 header_pages:
-  - archive.html
   - about.markdown
 
-# Every file in _projects/ becomes a page at /projects/<file-name>/, using
-# _layouts/project.html. Every file in _articles/ becomes a page at
-# /articles/<file-name>/, using _layouts/article.html. The Archive page lists
-# both, newest year first. `order` sets their order within a year.
+# Projects and articles. Which folder a file is in decides which it is:
+# every file in _projects/ is a project, a page at /projects/<file-name>/
+# using _layouts/project.html, and every file in _articles/ is an article, at
+# /articles/<file-name>/ using _layouts/article.html. Their own files (the
+# thumbnail and any custom CSS and JavaScript) go in assets/projects/<file-name>/
+# and assets/articles/<file-name>/. The home page lists them all, newest
+# `date` first. Start a new one from _templates/project.md or
+# _templates/article.md.
 collections:
   projects:
     output: true
     permalink: /projects/:name/
-    sort_by: order
   articles:
     output: true
     permalink: /articles/:name/
-    sort_by: order
 
 defaults:
   - scope:

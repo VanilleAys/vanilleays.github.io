@@ -1,0 +1,47 @@
+/* Custom styles for this article's page only. See _templates/README.md. */
+
+/* Terms on the left, with their explanations lined up on the right. Used on a
+   definition list by putting {: .term-list} right below it. */
+.term-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+}
+
+/* One color per type of Big-O. Used by putting {: .linear} right after a piece
+   of text, such as **O(n)**{: .linear}, or on the line below a heading. */
+:root {
+  --constant:    #dc2626; /* red */
+  --linear:      #15803d; /* green */
+  --quadratic:   #2563eb; /* blue */
+  --logarithmic: #a16207; /* yellow, dark enough to read on a light background */
+  --superlinear: #6c07a1; 
+  --exponential: #a1075c; 
+  --factorial:   #6ca107; 
+}
+
+/* Lighter versions for the dark theme. */
+[data-theme="dark"] {
+  --constant:    #f87171;
+  --linear:      #4ade80;
+  --quadratic:   #60a5fa;
+  --logarithmic: #facc15;
+  --superlinear: #8f15fa; 
+  --exponential: #fa159a; 
+  --factorial:   #96fa15; 
+}
+
+.constant    { color: var(--constant); }
+.linear      { color: var(--linear); }
+.quadratic   { color: var(--quadratic); }
+.logarithmic { color: var(--logarithmic); }
+.superlinear { color: var(--superlinear); }
+.exponential { color: var(--exponential); }
+.factorial   { color: var(--factorial); }
+
+/* The box around the graph, which page.js fills. */
+.graph {
+  position: relative; /* Chart.js needs this to follow the size of the box */
+  height: 360px;
+  margin-bottom: 1.5rem;
+}

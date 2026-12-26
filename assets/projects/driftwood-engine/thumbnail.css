@@ -1,0 +1,12 @@
+/* PLACEHOLDER: temporary custom behavior for this project's image on the home
+   page, to test that thumbnail.css works. Replace it with your own, or delete
+   it. See _templates/README.md. */
+
+/* The cube's glow pulses. */
+#driftwood-engine-thumbnail img {
+  animation: driftwood-pulse 3s ease-in-out infinite;
+}
+
+@keyframes driftwood-pulse {
+  50% { filter: brightness(1.35); }
+}

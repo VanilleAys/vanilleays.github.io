@@ -1,0 +1,15 @@
+/* PLACEHOLDER: temporary custom behavior for this article's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* A different layout: the chapters on the left of the article instead of the
+   right (on screens wide enough for both). */
+@media (min-width: 861px) {
+  .item-body {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .chapters {
+    order: -1;
+  }
+}

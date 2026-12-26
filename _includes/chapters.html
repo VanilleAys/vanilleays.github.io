@@ -1,0 +1,35 @@
+{%- comment -%}
+  The chapters of a project or article, next to its text. The first is always
+  its own name, which goes to the top of the page (browsers know #top without
+  an id), and the last is always the comments (_includes/comments.html). In
+  between comes a link to every ## heading in the text. Jekyll finds those
+  while building, so you never list them by hand: kramdown gives each heading
+  an id made from its words (## The idea becomes id="the-idea").
+  {% include chapters.html content=content %}
+{%- endcomment -%}
+{%- assign chunks = include.content | split: "<h2" -%}
+<nav class="chapters" aria-labelledby="chapters-title">
+  <p class="chapters-title" id="chapters-title">Chapters</p>
+  <ol>
+    <li><a href="#top">{{ page.title | escape }}</a></li>
+    {%- for chunk in chunks offset: 1 -%}
+      {%- comment -%} chunk starts with ` id="the-idea">The idea</h2>…` {%- endcomment -%}
+      {%- assign heading = chunk | split: "</h2>" | first -%}
+      {%- assign attributes = heading | split: ">" | first -%}
+      {%- unless attributes contains 'id="' %}{% continue %}{% endunless -%}
+      {%- assign id = attributes | split: 'id="' | last | split: '"' | first -%}
+      {%- assign title = heading | remove_first: attributes | remove_first: ">" | strip_html | strip %}
+    <li><a href="#{{ id }}">{{ title }}</a></li>
+    {%- endfor %}
+    <li><a href="#comments">Comments</a></li>
+  </ol>
+</nav>
+<script>
+  // Clicking a chapter turns on smooth scrolling (html.smooth-scroll in
+  // _sass/portfolio.scss). It isn't on from the start, because browsers can drop
+  // a smooth scroll while a page is still loading: a link from elsewhere straight
+  // to a chapter would then stay at the top.
+  document.currentScript.previousElementSibling.addEventListener("click", function () {
+    document.documentElement.classList.add("smooth-scroll");
+  });
+</script>

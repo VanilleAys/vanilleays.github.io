@@ -1,0 +1,116 @@
+---
+layout: default
+---
+{%- comment -%}
+  The About page: a short resume. At the top the page's own text (from
+  about.markdown) next to your photo, then four sections that come from
+  _data/resume.yml: a summary, your experience as a timeline, your skills and
+  how to contact you. The intro reuses the home page's .hero-body styles.
+{%- endcomment -%}
+{%- assign resume = site.data.resume -%}
+
+<article class="about-page">
+    <h1 class="visually-hidden">{{ page.title | escape }}</h1>
+
+    <div class="hero-body about-intro">
+        <div class="hero-lead">
+            {{ content }}
+        </div>
+        {%- if page.portrait %}
+        <div class="hero-side">
+            <img class="hero-portrait" src="{{ page.portrait | relative_url }}" alt="{{ page.portrait_alt | default: 'Photo of me' | escape }}" width="400" height="400">
+        </div>
+        {%- endif %}
+    </div>
+
+    <section class="about-section" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <dl class="about-list">
+            {%- for detail in resume.details %}
+            <dt>{{ detail.label | escape }}</dt>
+            {%- if detail.born %}
+            {%- comment -%}
+              The age on the day the site was built. The script at the bottom
+              works it out again in the browser, so it stays right between builds.
+            {%- endcomment -%}
+            {%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
+            {%- assign born = detail.born | date: "%Y%m%d" | plus: 0 -%}
+            <dd data-born="{{ detail.born | date: '%Y-%m-%d' }}">{{ today | minus: born | divided_by: 10000 }}</dd>
+            {%- else %}
+            <dd>{{ detail.value | escape }}</dd>
+            {%- endif %}
+            {%- endfor %}
+        </dl>
+    </section>
+
+    <section class="about-section" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <ol class="timeline">
+            {%- for entry in resume.experience %}
+            <li class="timeline-item">
+                <p class="timeline-dates">
+                    {%- if entry.kind %}{{ entry.kind | escape }} · {% endif -%}
+                    {{ entry.start | escape }} – {{ entry.end | default: "Present" | escape }}
+                </p>
+                <h3 class="timeline-title">{{ entry.title | escape }}</h3>
+                <p class="timeline-where">
+                    {{- entry.where | escape -}}
+                    {%- if entry.place %} · {{ entry.place | escape }}{% endif -%}
+                </p>
+                {%- if entry.text %}
+                <div class="timeline-text">{{ entry.text | markdownify }}</div>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+        </ol>
+    </section>
+
+    <section class="about-section" aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <dl class="about-list">
+            {%- for group in resume.skills %}
+            <dt>{{ group.group | escape }}</dt>
+            <dd>
+                <ul class="tags">
+                    {%- for skill in group.items %}
+                    <li>{{ skill | escape }}</li>
+                    {%- endfor %}
+                </ul>
+            </dd>
+            {%- endfor %}
+        </dl>
+    </section>
+
+    <section class="about-section" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <dl class="about-list">
+            {%- if site.email %}
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ site.email }}">{{ site.email | escape }}</a></dd>
+            {%- endif %}
+            {%- for link in site.data.social_links %}
+            <dt>{{ link.label | escape }}</dt>
+            <dd><a href="{{ link.url }}">{{ link.url | remove_first: "mailto:" | remove_first: "https://" | remove_first: "http://" | remove_first: "www." | escape }}</a></dd>
+            {%- endfor %}
+            {%- for item in resume.contact %}
+            <dt>{{ item.label | escape }}</dt>
+            <dd>{% if item.url %}<a href="{{ item.url }}">{{ item.value | escape }}</a>{% else %}{{ item.value | escape }}{% endif %}</dd>
+            {%- endfor %}
+        </dl>
+    </section>
+</article>
+
+<script>
+    // Works out the age again from the birthday, so it's right even when the
+    // site hasn't been rebuilt since your last birthday.
+    document.querySelectorAll("[data-born]").forEach(function (element) {
+        var born = element.dataset.born.split("-").map(Number);
+        var now = new Date();
+        var age = now.getFullYear() - born[0];
+        var month = now.getMonth() + 1;
+        if (month < born[1] || (month === born[1] && now.getDate() < born[2])) {
+            age--;
+        }
+        element.textContent = age;
+    });
+</script>

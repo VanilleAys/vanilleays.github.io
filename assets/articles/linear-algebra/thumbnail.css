@@ -1,0 +1,8 @@
+/* PLACEHOLDER: temporary custom behavior for this article's image on the home
+   page, to test that thumbnail.css works. Replace it with your own, or delete
+   it. See _templates/README.md. */
+
+/* thumbnail.js shears the picture with a matrix as the pointer moves. */
+#linear-algebra-thumbnail img {
+  transform: matrix(1, var(--shear-y, 0), var(--shear-x, 0), 1, 0, 0);
+}

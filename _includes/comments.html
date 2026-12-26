@@ -1,0 +1,14 @@
+{%- comment -%}
+  PLACEHOLDER: the comment section under every project and article. It doesn't
+  work yet: the form is turned off and nothing is sent or stored. The last
+  chapter (_includes/chapters.html) links to id="comments".
+{%- endcomment -%}
+<section class="comments" aria-labelledby="comments">
+  <h2 id="comments">Comments</h2>
+  <p class="comments-note">Comments don't work yet.</p>
+  <form class="comment-form" action="#" onsubmit="return false">
+    <label>Name <input type="text" name="name" disabled></label>
+    <label>Comment <textarea name="comment" rows="4" disabled></textarea></label>
+    <button type="submit" class="button" disabled>Post comment</button>
+  </form>
+</section>

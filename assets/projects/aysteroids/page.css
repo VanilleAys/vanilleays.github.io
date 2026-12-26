@@ -1,0 +1,13 @@
+/* Custom styling for the Aysteroids page. See _templates/README.md. */
+
+@font-face {
+  font-family: "Gravity Bold";
+  src: url("GravityBold8.ttf") format("truetype");
+  font-weight: 100 900; /* stops the browser from thickening the letters itself */
+  font-display: swap;
+}
+
+/* A pixel font: it looks sharpest at multiples of 8px (the title is 40px). */
+.item-title {
+  font-family: "Gravity Bold", sans-serif;
+}

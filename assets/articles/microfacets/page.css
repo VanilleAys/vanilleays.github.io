@@ -1,0 +1,16 @@
+/* PLACEHOLDER: temporary custom behavior for this article's page, to
+   test that page.css works (its own page). Replace it with your own, or
+   delete it. See _templates/README.md. */
+
+/* The letters of the title, tilted by page.js like a rough surface. They
+   straighten while the pointer is over the title. */
+.item-title .facet {
+  display: inline-block;
+  white-space: pre;
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s;
+}
+
+.item-title:hover .facet {
+  transform: none;
+}
