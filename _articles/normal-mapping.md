@@ -6,8 +6,9 @@ description: How a flat triangle can look bumpy. Store a surface direction for e
 tags: [Rendering, Shaders, Textures]
 thumbnail: /assets/articles/normal-mapping/thumbnail.svg
 thumbnail_alt: A flat surface with straight normals and even shading, next to the same surface with normals tilted by a normal map and uneven shading
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 ---
 
 ## Lighting only sees the normal

@@ -6,8 +6,9 @@ description: Building game objects from plain data instead of class hierarchies,
 tags: [Engine architecture, C++, Data-oriented design]
 thumbnail: /assets/articles/entity-component-system/thumbnail.svg
 thumbnail_alt: A table of six entities and four component types, where a system picks the entities with both a position and a velocity, next to each component type packed in its own array
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 ---
 
 ## The trouble with hierarchies

@@ -1,9 +1,9 @@
 {%- comment -%}
   The top of a project or article page, from its front matter: whether it is
   a project or an article, the title, the description, and the release and
-  update dates under each other. A project also gets its download and source
-  code buttons. The tags don't show: they are for searching. Used by
-  _layouts/project.html and _layouts/article.html.
+  update dates under each other. A project also gets its download button, and a
+  GitHub icon that goes to its repository. The tags don't show: they are for
+  searching. Used by _layouts/project.html and _layouts/article.html.
 {%- endcomment -%}
 {%- assign is_article = false -%}
 {%- if page.collection == "articles" %}{% assign is_article = true %}{% endif -%}
@@ -18,16 +18,31 @@
     {%- endif %}
   </div>
   {%- unless is_article %}
+  {%- comment -%}
+    The Download button gets the newest version of the project from GitHub, as
+    a .zip: the `main` branch of the repository in `source`, or the branch in
+    `branch`. A `download` address of its own goes first ("#" is a placeholder).
+    From `source` only https://github.com/<owner>/<repository> is used, so an
+    address that ends in / or .git works too.
+  {%- endcomment -%}
+  {%- assign download = page.download -%}
+  {%- if page.source contains "github.com/" -%}
+    {%- if download == nil or download == "" or download == "#" -%}
+      {%- assign repository = page.source | split: "/" | slice: 0, 5 | join: "/" | append: "/" | replace: ".git/", "/" -%}
+      {%- assign branch = page.branch | default: "main" -%}
+      {%- capture download %}{{ repository }}archive/refs/heads/{{ branch }}.zip{% endcapture -%}
+    {%- endif -%}
+  {%- endif %}
   <p class="item-links">
-    {%- if page.download %}
+    {%- if download %}
     {%- comment -%}
       PLACEHOLDER: the size is typed by hand, as download_size in the project's
       front matter. Later it should be looked up from the download itself.
     {%- endcomment %}
-    <a class="button" href="{{ page.download }}">Download <span class="download-size">({{ page.download_size | default: "size unknown" | escape }})</span></a>
+    <a class="button" href="{{ download }}">Download <span class="download-size">({{ page.download_size | default: "size unknown" | escape }})</span></a>
     {%- endif %}
     {%- if page.source %}
-    <a class="button" href="{{ page.source }}">Source code</a>
+    <a class="button" href="{{ page.source }}" aria-label="Source code on GitHub" title="Source code on GitHub">{% include github-icon.html %}</a>
     {%- endif %}
   </p>
   {%- endunless %}

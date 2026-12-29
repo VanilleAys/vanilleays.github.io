@@ -1,0 +1,22 @@
+# The dependencies named in small gray text in the footer of every page
+# (_includes/footer.html), in this order. Jekyll reloads this file by itself,
+# no restart needed.
+#
+# To add one:
+# - name: The name
+#   url: https://its-website.com
+
+- name: giscus
+  url: https://giscus.app
+
+- name: Chart.js
+  url: https://www.chartjs.org
+
+- name: Jekyll
+  url: https://jekyllrb.com
+
+- name: Minima
+  url: https://github.com/jekyll/minima
+
+- name: MathJax
+  url: https://www.mathjax.org

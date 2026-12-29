@@ -10,12 +10,14 @@ description: One or two sentences about what it is.   # on its card and its page
 tags: [C++, Vulkan, Game jam]         # not shown; the home page search looks in these
 thumbnail: /assets/projects/my-game/thumbnail.png    # the picture on its card (16:9 shows best)
 thumbnail_alt: What the picture shows, for people who can't see it
+archived: true                        # only under "Status (Archived)" on the home page; remove this line when it's ready to show
 # No dates here: "Released" and "Updated" are filled in when you commit this file.
-download: https://example.itch.io/my-game   # the Download button: a page to get it from, or the file itself
+source: https://github.com/VanilleAys/my-game   # the repository: the GitHub icon goes there, and Download gets a .zip of its main branch
 download_size: 250 MB                 # shown in the Download button; typed by hand for now
-source: https://github.com/VanilleAys/my-game   # the Source code button
 
 # Optional:
+# branch: develop     # Download gets this branch of the repository instead of main
+# download: https://example.itch.io/my-game   # Download goes here instead: a page to get it from, or the file itself
 # math: true          # loads MathJax, for LaTeX formulas in the text
 # layout: my-layout   # use your own _layouts/my-layout.html instead of the project layout
 

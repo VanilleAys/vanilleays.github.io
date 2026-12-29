@@ -6,8 +6,9 @@ description: A co-op puzzle platformer about two lighthouse keepers who raise an
 tags: [Unreal Engine 5, C++, Blueprints, Perforce]
 thumbnail: /assets/projects/tidebound/thumbnail.svg
 thumbnail_alt: Lighthouse on a rock at sunset, with waves in front
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 download: "#"
 download_size: 1.4 GB  # placeholder
 source: "#"

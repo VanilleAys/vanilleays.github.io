@@ -6,8 +6,9 @@ description: A procedural terrain tool that generates landscapes with erosion an
 tags: [C++, OpenGL, Compute shaders, Dear ImGui]
 thumbnail: /assets/projects/grove/thumbnail.svg
 thumbnail_alt: Layered green hills with pine trees
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 download: "#"
 download_size: 38 MB  # placeholder
 source: "#"

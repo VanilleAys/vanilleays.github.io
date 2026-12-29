@@ -1,0 +1,9 @@
+/* TEST: this article's image on the home page is a graph. See thumbnail.js. */
+
+@import url("colors.css"); /* the colors of the lines */
+
+/* The box around the graph. Chart.js makes the graph as big as this box. */
+#big-o-thumbnail .card-graph {
+  position: absolute;
+  inset: 12px 16px;
+}

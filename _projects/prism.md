@@ -6,8 +6,9 @@ description: A real-time path tracer on the GPU, with a BVH for fast ray queries
 tags: [C++, DirectX 12, HLSL, PIX]
 thumbnail: /assets/projects/prism/thumbnail.svg
 thumbnail_alt: A sphere and a box inside a room with one red and one green wall
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 download: "#"
 download_size: 112 MB  # placeholder
 source: "#"
@@ -212,6 +213,7 @@ float3 shade<M : IMaterial>(M material, float3 n, float3 l, float3 v,
     return material.evaluate(n, l, v) * radiance * max(dot(n, l), 0.0);
 }
 ```
+{: data-caption="Slang"}
 
 ### C++: walking the BVH without recursion
 

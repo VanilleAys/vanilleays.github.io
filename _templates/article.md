@@ -11,6 +11,7 @@ description: One or two sentences about what it explains.   # on its card and it
 tags: [Rendering, Shadows]            # not shown; the home page search looks in these
 thumbnail: /assets/articles/shadow-mapping/thumbnail.png    # the picture on its card (16:9 shows best)
 thumbnail_alt: What the picture shows, for people who can't see it
+archived: true                        # only under "Status (Archived)" on the home page; remove this line when it's ready to show
 # No dates here: "Released" and "Updated" are filled in when you commit this file.
 
 # Optional:

@@ -5,8 +5,9 @@
   or article can change that part with its own thumbnail.css and thumbnail.js,
   which find it by its id, the file name plus "-thumbnail"
   (#prism-thumbnail, see _templates/README.md). The data- attributes are what the search box and filters read (assets/js/home-filter.js):
-  the kind, the release date, and the title and tags to search. The tags don't
-  show on the card.
+  the kind, the release date, whether it is archived, and the title and tags to
+  search. The tags don't show on the card. A card with `archived: true` in its
+  front matter starts out hidden, until "Status" is set to Archived.
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign is_article = false -%}
@@ -15,7 +16,8 @@
 <a class="card {% if is_article %}article-card{% else %}project-card{% endif %}" href="{{ item.url | relative_url }}"
    data-kind="{% if is_article %}article{% else %}project{% endif %}"
    data-date="{{ item.date | date: '%Y-%m-%d' }}"
-   data-search="{{ searchable | downcase | escape }}">
+   data-status="{% if item.archived %}archived{% else %}current{% endif %}"
+   data-search="{{ searchable | downcase | escape }}"{% if item.archived %} hidden{% endif %}>
   <div class="card-thumbnail" id="{{ item.slug }}-thumbnail">
     {%- if item.thumbnail %}
     <img src="{{ item.thumbnail | relative_url }}" alt="{{ item.thumbnail_alt | default: item.title | escape }}" loading="lazy">

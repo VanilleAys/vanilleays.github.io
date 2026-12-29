@@ -1,8 +1,9 @@
 {%- comment -%}
-  The chapters of a project or article, next to its text. The first is always
-  its own name, which goes to the top of the page (browsers know #top without
-  an id), and the last is always the comments (_includes/comments.html). In
-  between comes a link to every ## heading in the text. Jekyll finds those
+  The chapters of a project or article, next to its text: a button for each,
+  with the one you are reading lit up. The first is always its own name, which
+  goes to the top of the page (browsers know #top without an id), and the last
+  is always the comments (_includes/comments.html). In between comes a button
+  for every ## heading in the text. Jekyll finds those
   while building, so you never list them by hand: kramdown gives each heading
   an id made from its words (## The idea becomes id="the-idea").
   {% include chapters.html content=content %}
@@ -11,7 +12,7 @@
 <nav class="chapters" aria-labelledby="chapters-title">
   <p class="chapters-title" id="chapters-title">Chapters</p>
   <ol>
-    <li><a href="#top">{{ page.title | escape }}</a></li>
+    <li><button type="button" data-chapter="top">{{ page.title | escape }}</button></li>
     {%- for chunk in chunks offset: 1 -%}
       {%- comment -%} chunk starts with ` id="the-idea">The idea</h2>…` {%- endcomment -%}
       {%- assign heading = chunk | split: "</h2>" | first -%}
@@ -19,17 +20,83 @@
       {%- unless attributes contains 'id="' %}{% continue %}{% endunless -%}
       {%- assign id = attributes | split: 'id="' | last | split: '"' | first -%}
       {%- assign title = heading | remove_first: attributes | remove_first: ">" | strip_html | strip %}
-    <li><a href="#{{ id }}">{{ title }}</a></li>
+    <li><button type="button" data-chapter="{{ id }}">{{ title }}</button></li>
     {%- endfor %}
-    <li><a href="#comments">Comments</a></li>
+    <li><button type="button" data-chapter="comments">Comments</button></li>
   </ol>
 </nav>
 <script>
-  // Clicking a chapter turns on smooth scrolling (html.smooth-scroll in
-  // _sass/portfolio.scss). It isn't on from the start, because browsers can drop
-  // a smooth scroll while a page is still loading: a link from elsewhere straight
-  // to a chapter would then stay at the top.
-  document.currentScript.previousElementSibling.addEventListener("click", function () {
-    document.documentElement.classList.add("smooth-scroll");
-  });
+  (function () {
+    var buttons = Array.from(document.currentScript.previousElementSibling.querySelectorAll("button"));
+    var clicked = null; // the button of the chapter you clicked
+    var closest;        // how close the page has come to that chapter, in pixels
+
+    // aria-current marks the lit button, for the styles and for screen readers.
+    function lightUp(active) {
+      buttons.forEach(function (button) {
+        if (button === active) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    // Lights up the chapter you are reading: the last one whose heading is above
+    // a line near the top of the window. The last chapters are too close to the
+    // end of the page to ever get that high, so over the last screen of
+    // scrolling the line moves down to the bottom of the window.
+    function update() {
+      var height = window.innerHeight;
+      var end = document.documentElement.scrollHeight - height; // how far the page can scroll
+      var last = Math.min(end, height); // the length of that last part
+      var left = end - window.scrollY;
+      var line = 64;
+      if (last > 0 && left < last) line += height * (1 - left / last);
+
+      var active = buttons[0];
+      buttons.forEach(function (button) {
+        var heading = document.getElementById(button.dataset.chapter);
+        if (heading && heading.getBoundingClientRect().top <= line) active = button;
+      });
+      lightUp(active);
+    }
+
+    // How far the page still has to scroll to put this chapter at the top.
+    function distance(button) {
+      var heading = document.getElementById(button.dataset.chapter);
+      if (!heading) return window.scrollY; // the first chapter: the top of the page
+      return Math.abs(heading.getBoundingClientRect().top - parseFloat(getComputedStyle(heading).scrollMarginTop));
+    }
+
+    // A clicked chapter stays lit while the page gets closer to it, so the ones it
+    // passes don't light up on the way. Once you scroll away from it, the chapter
+    // you are reading lights up again.
+    function moved() {
+      if (clicked) {
+        var now = distance(clicked);
+        closest = Math.min(closest, now);
+        if (now <= closest + 2) return;
+        clicked = null;
+      }
+      update();
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        // Smooth scrolling (html.smooth-scroll in _sass/portfolio.scss) isn't on
+        // from the start, because browsers can drop a smooth scroll while a page
+        // is still loading: a link from elsewhere straight to a chapter would
+        // then stay at the top.
+        document.documentElement.classList.add("smooth-scroll");
+        clicked = button;
+        closest = distance(button);
+        lightUp(button);
+        // Also puts the chapter in the address, so you can share it or go back.
+        location.href = "#" + button.dataset.chapter;
+      });
+    });
+
+    window.addEventListener("scroll", moved, { passive: true });
+    window.addEventListener("resize", moved);
+    window.addEventListener("load", moved); // images and graphs have their size by now
+    update();
+  })();
 </script>

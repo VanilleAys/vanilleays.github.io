@@ -5,5 +5,10 @@
     <p class="footer-disclaimer">AI Disclaimer: This website does not contain any AI generated projects and articles. All of them are handwritten and explicitly list their dependencies. The website framework however, is partly generated with AI.</p>
     <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.author | default: site.title | escape }}</p>
     {% include social-links.html %}
+    {%- if site.data.dependencies %}
+    {%- comment -%} What the site is made with, from _data/dependencies.yml. {%- endcomment %}
+    <p class="footer-dependencies">Dependencies:
+      {%- for dependency in site.data.dependencies %} <a href="{{ dependency.url }}">{{ dependency.name | escape }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}</p>
+    {%- endif %}
   </div>
 </footer>

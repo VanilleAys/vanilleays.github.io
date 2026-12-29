@@ -35,7 +35,7 @@ layout: default
 
 {%- comment -%}
   Every project and article, as a card (_includes/item-card.html). Jekyll
-  writes them newest first; the search box and the two buttons are run by
+  writes them newest first; the search box and the three buttons are run by
   assets/js/home-filter.js. Each button shows its current choice and moves to
   the next one when clicked. The cards look the same, except for the
   image area, which has its own thumbnail.css and thumbnail.js: those are
@@ -46,6 +46,7 @@ layout: default
         <input class="filter-search" type="search" placeholder="Search titles and tags" aria-label="Search titles and tags" autocomplete="off" spellcheck="false">
         <button type="button" class="filter-option" data-filter="type">Type (All)</button>
         <button type="button" class="filter-option" data-filter="date">Date (New &gt; Old)</button>
+        <button type="button" class="filter-option" data-filter="status">Status (Current)</button>
     </div>
     <div class="cards">
         {%- assign items = site.projects | concat: site.articles | sort: "date" | reverse -%}
@@ -53,6 +54,6 @@ layout: default
         {% include item-card.html item=item %}
         {%- endfor %}
     </div>
-    <p class="filter-empty" role="status" hidden>Nothing matches your search.</p>
+    <p class="filter-empty" role="status" hidden>Nothing matches your search and filters.</p>
 </section>
 <script defer src="{{ '/assets/js/home-filter.js' | relative_url }}"></script>

@@ -6,8 +6,9 @@ description: A C++20 game engine with a Vulkan renderer, an entity-component sys
 tags: [C++20, Vulkan, Dear ImGui, CMake]
 thumbnail: /assets/projects/driftwood-engine/thumbnail.svg
 thumbnail_alt: Wireframe cube above a glowing grid
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 download: "#"
 download_size: 64 MB  # placeholder
 source: "#"

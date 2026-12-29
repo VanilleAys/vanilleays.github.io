@@ -6,8 +6,9 @@ description: Why rough surfaces blur their reflections. The microfacet model tre
 tags: [Rendering, PBR, Shading]
 thumbnail: /assets/articles/microfacets/thumbnail.svg
 thumbnail_alt: Parallel light rays hitting a jagged surface of tiny mirrors and reflecting in different directions, one of them towards an eye
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 math: true  # loads MathJax, so the LaTeX formulas below show as math
 ---
 

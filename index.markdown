@@ -23,6 +23,9 @@ Projects:
 	- Year 2, Block B:	Dynamic Diffuse Global Illumination (DDGI)
 
 Articles:
+	- Operating systems
+	- Coding toolchains
+	- Design patterns
 	- Object oriented programming
 	- Data oriented programming
 	- Functional/procedural programming

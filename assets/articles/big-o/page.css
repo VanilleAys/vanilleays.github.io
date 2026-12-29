@@ -1,5 +1,7 @@
 /* Custom styles for this article's page only. See _templates/README.md. */
 
+@import url("colors.css"); /* has to stay above the rules */
+
 /* Terms on the left, with their explanations lined up on the right. Used on a
    definition list by putting {: .term-list} right below it. */
 .term-list {
@@ -8,29 +10,9 @@
   gap: 0.35rem 1rem;
 }
 
-/* One color per type of Big-O. Used by putting {: .linear} right after a piece
-   of text, such as **O(n)**{: .linear}, or on the line below a heading. */
-:root {
-  --constant:    #dc2626; /* red */
-  --linear:      #15803d; /* green */
-  --quadratic:   #2563eb; /* blue */
-  --logarithmic: #a16207; /* yellow, dark enough to read on a light background */
-  --superlinear: #6c07a1; 
-  --exponential: #a1075c; 
-  --factorial:   #6ca107; 
-}
-
-/* Lighter versions for the dark theme. */
-[data-theme="dark"] {
-  --constant:    #f87171;
-  --linear:      #4ade80;
-  --quadratic:   #60a5fa;
-  --logarithmic: #facc15;
-  --superlinear: #8f15fa; 
-  --exponential: #fa159a; 
-  --factorial:   #96fa15; 
-}
-
+/* One class per type of Big-O, in its color from colors.css. Used by putting
+   {: .linear} right after a piece of text, such as **O(n)**{: .linear}, or on
+   the line below a heading. */
 .constant    { color: var(--constant); }
 .linear      { color: var(--linear); }
 .quadratic   { color: var(--quadratic); }
@@ -39,9 +21,15 @@
 .exponential { color: var(--exponential); }
 .factorial   { color: var(--factorial); }
 
-/* The box around the graph, which page.js fills. */
+/* Keep O(n log n) on one line in the table. */
+.item-body td strong { white-space: nowrap; }
+
+/* The box around a graph, which page.js fills. */
 .graph {
   position: relative; /* Chart.js needs this to follow the size of the box */
   height: 360px;
   margin-bottom: 1.5rem;
 }
+
+/* The graph of a single type, below its heading. */
+.small-graph { height: 240px; }

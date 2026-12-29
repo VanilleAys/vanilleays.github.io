@@ -1,14 +1,66 @@
 {%- comment -%}
-  PLACEHOLDER: the comment section under every project and article. It doesn't
-  work yet: the form is turned off and nothing is sent or stored. The last
-  chapter (_includes/chapters.html) links to id="comments".
+  The comment section under every project and article, made with giscus
+  (https://giscus.app). Every page gets its own thread, a discussion in the
+  Announcements category of this site's GitHub repository, made when someone
+  leaves the first comment or reaction. Visitors sign in with GitHub to write
+  one. To delete or hide a comment, go to the Discussions tab on GitHub.
+
+  A thread belongs to the address of its page, so renaming the file of a project
+  or article starts a new one. The last chapter (_includes/chapters.html) goes
+  to id="comments".
 {%- endcomment -%}
 <section class="comments" aria-labelledby="comments">
   <h2 id="comments">Comments</h2>
-  <p class="comments-note">Comments don't work yet.</p>
-  <form class="comment-form" action="#" onsubmit="return false">
-    <label>Name <input type="text" name="name" disabled></label>
-    <label>Comment <textarea name="comment" rows="4" disabled></textarea></label>
-    <button type="submit" class="button" disabled>Post comment</button>
-  </form>
+  <div class="giscus" id="comment-thread"></div>
+  <noscript><p class="comments-note">Comments need JavaScript.</p></noscript>
 </section>
+<script>
+  (function () {
+    var GISCUS = "https://giscus.app";
+    var root = document.documentElement;
+    var thread = document.getElementById("comment-thread");
+    var running = false; // whether giscus has started
+
+    // The giscus theme for each theme of the site. All of them: https://giscus.app
+    function theme() {
+      return root.dataset.theme === "dark" ? "transparent_dark" : "light";
+    }
+
+    var script = document.createElement("script");
+    script.src = GISCUS + "/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    Object.assign(script.dataset, {
+      repo: "VanilleAys/vanilleays.github.io",
+      repoId: "R_kgDOWXP18A",
+      category: "Announcements",
+      categoryId: "DIC_kwDOWXP18M4DOsJl",
+      mapping: "pathname",      // which thread: the one named after the page's address
+      strict: "1",              // only that exact address, not one that looks like it
+      reactionsEnabled: "1",    // emoji reactions to the page itself
+      emitMetadata: "0",
+      inputPosition: "top",     // write above the comments ("bottom" for below)
+      lang: "en",
+      loading: "lazy",          // wait until the visitor scrolls near
+      theme: theme()
+    });
+    script.onerror = function () {
+      thread.innerHTML = '<p class="comments-note">The comments couldn\'t load.</p>';
+    };
+    thread.after(script);
+
+    // Follows the Dark switch. giscus can only hear this once it is running, and
+    // starts over when someone signs out, so it is told again each time it
+    // reports its height. Hearing the theme it already has changes nothing.
+    function sendTheme() {
+      var frame = thread.querySelector("iframe");
+      if (running && frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, GISCUS);
+    }
+    new MutationObserver(sendTheme).observe(root, { attributeFilter: ["data-theme"] });
+    window.addEventListener("message", function (event) {
+      if (event.origin !== GISCUS || !event.data.giscus || !event.data.giscus.resizeHeight) return;
+      running = true;
+      sendTheme();
+    });
+  })();
+</script>

@@ -16,22 +16,43 @@ The folder decides which it is: a file in `_projects/` is a project, a file in
 | `thumbnail`        | The picture on its card, with `thumbnail_alt` describing it    |
 | `date`             | When it was released. Filled in for you. The home page sorts by this |
 | `last_modified_at` | When it was last updated. Filled in for you                    |
+| `archived`         | `true` archives it, which is how a new one starts. See below   |
 
 A project also has:
 
 | Field           | What it is                                                     |
 |-----------------|----------------------------------------------------------------|
-| `download`      | The Download button: a page to get it from, or the file itself |
+| `source`        | The address of its GitHub repository. Shows a GitHub icon that goes there; without it, there is no icon. The Download button gets a .zip of the newest version of its `main` branch |
+| `branch`        | Optional. The branch the Download button gets, if it isn't `main` |
+| `download`      | Optional. Where the Download button goes instead: a page to get it from, or the file itself |
 | `download_size` | How big the download is, such as `250 MB`, shown in the button. Typed by hand for now |
-| `source`        | The Source code button, usually a GitHub address               |
 
 Every project and article gets its chapters on its own, listed next to its text
 (`_includes/chapters.html`). The first is always its `title`, which goes to the
 top of the page, then comes every `##` heading in its text, and the last is
 always Comments, which goes to the comment section.
 
-Every project and article page ends with a comment section, which doesn't work
-yet (`_includes/comments.html`).
+Every project and article page ends with a comment section, made with
+[giscus](https://giscus.app) (`_includes/comments.html`). Its comments are in the
+Discussions tab of this site's repository on GitHub, where you can answer, hide
+or delete them. Comments you leave on your local site are real too. Renaming the
+file of a project or article changes its address, which starts a new thread.
+
+## Archiving
+
+A project or article is archived when its front matter has this line:
+
+```yaml
+archived: true
+```
+
+The home page then only shows it when the "Status" button is set to Archived.
+Otherwise that button is set to Current, which shows everything that isn't
+archived. Its own page stays online at the same address, so links to it keep
+working.
+
+Both templates have the line, so everything new starts out archived. Remove it,
+or make it `false`, when it is ready to show under Current.
 
 ## Dates
 
@@ -67,6 +88,21 @@ APA look: no bullets, and every line after the first indented.
 
 `date` and `last_modified_at` are the names Jekyll and its search engine tags
 already understand, which will help when the site is made findable.
+
+## Code blocks
+
+Every code block gets a small caption below it with its language, taken from the
+name after the opening backticks: ` ```cpp ` gives "C++". Without a name, the
+caption is "Pseudocode".
+
+- For program output or a log, write ` ```text `, which gives "Text".
+- To write the caption yourself, put `{: data-caption="Output"}` on the line right
+  below the block.
+- A language that isn't in the list `$code-captions` in `_sass/portfolio.scss`
+  gets no caption, until you add it there.
+
+Blocks longer than about 8 lines scroll. `{: .full-height}` on the line right
+below a block shows all of it.
 
 ## Custom behavior
 
@@ -134,7 +170,7 @@ The parts of a project or article page:
       <h1 class="item-title">Prism</h1>
       <p class="item-description">…</p>
       <div class="item-dates"><p>Released …</p><p>Updated …</p></div>
-      <p class="item-links"><a class="button">Download <span class="download-size">(250 MB)</span></a> <a class="button">Source code</a></p>
+      <p class="item-links"><a class="button">Download <span class="download-size">(250 MB)</span></a> <a class="button"><svg>…</svg></a></p>
     </header>
 
     <div class="item-body">

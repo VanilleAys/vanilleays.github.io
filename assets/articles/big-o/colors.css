@@ -1,0 +1,22 @@
+/* One color per type of Big-O, for the article (page.css) and for its card on
+   the home page (thumbnail.css). */
+:root {
+  --constant:    #dc2626; /* red */
+  --linear:      #15803d; /* green */
+  --quadratic:   #2563eb; /* blue */
+  --logarithmic: #a16207; /* yellow, dark enough to read on a light background */
+  --superlinear: #6c07a1; 
+  --exponential: #a1075c; 
+  --factorial:   #6ca107; 
+}
+
+/* Lighter versions for the dark theme. */
+[data-theme="dark"] {
+  --constant:    #f87171;
+  --linear:      #4ade80;
+  --quadratic:   #60a5fa;
+  --logarithmic: #facc15;
+  --superlinear: #8f15fa; 
+  --exponential: #fa159a; 
+  --factorial:   #96fa15; 
+}

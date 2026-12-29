@@ -181,6 +181,14 @@ h1, h2, h3, h4 {
     border-color: $border-color;
     color: $grey-color;
   }
+
+  // An icon instead of text: as tall as a line of text, so the button is as
+  // tall as the ones next to it.
+  svg {
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+  }
 }
 
 // Social links, from _data/social_links.yml: icons in the footer.
@@ -713,17 +721,55 @@ h1, h2, h3, h4 {
   font-size: 0.9rem;
 
   ol {
-    margin: 0 0 0 1.25rem;
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    list-style: none; // the buttons show the numbers themselves
+    counter-reset: chapter;
   }
 
   li {
-    margin-bottom: 0.4rem;
+    counter-increment: chapter;
   }
 
+  button {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid $border-color;
+    background: none;
+    color: $grey-color-dark;
+    font: inherit;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+
+    &::before {
+      content: counter(chapter) ".";
+      flex: none;
+      min-width: 1.5em; // lines the titles up, also next to "10."
+    }
+
+    // The chapter you are reading, lit up by the script in
+    // _includes/chapters.html.
+    &[aria-current] {
+      border-color: $accent;
+      background: $accent;
+      color: $background-color; // dark on the light accent of the dark theme
+    }
+  }
+
+  // Above the text there is room for several buttons next to each other.
   @include media-query($on-laptop) {
     position: static;
     order: -1;
     margin-bottom: 2rem;
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 }
 
@@ -747,7 +793,8 @@ h1, h2, h3, h4 {
   scroll-margin-top: 24px;
 }
 
-// PLACEHOLDER: the comment section (_includes/comments.html). It doesn't work yet.
+// The comment section (_includes/comments.html). giscus draws the comments in a
+// frame of its own, so nothing here can style what is inside it.
 .comments {
   max-width: $prose-width;
   margin-top: 4rem;
@@ -761,29 +808,6 @@ h1, h2, h3, h4 {
 
 .comments-note {
   color: $grey-color;
-}
-
-.comment-form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    width: 100%;
-  }
-
-  input,
-  textarea {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.5rem;
-    border: 1px solid $border-color;
-    font: inherit;
-  }
 }
 
 
@@ -1246,6 +1270,74 @@ pre {
   max-height: none;
 }
 
+// The language of each code block, as a small caption below it. The name after
+// the opening ``` decides which one: the caption is on the left, the names that
+// give it are on the right. A name that isn't in this list gets no caption, so
+// add it here. No name at all counts as "plaintext" to the highlighter.
+$code-captions: (
+  "Pseudocode": "plaintext",
+  "Text":       "text",
+  "Assembly":   ("nasm", "armasm"),
+  "Batch":      ("batchfile", "bat"),
+  "C":          "c",
+  "C++":        ("cpp", "c++"),
+  "C#":         ("csharp", "cs", "c#"),
+  "CMake":      "cmake",
+  "CSS":        "css",
+  "GLSL":       "glsl",
+  "HLSL":       "hlsl",
+  "HTML":       "html",
+  "Java":       "java",
+  "JavaScript": ("javascript", "js"),
+  "JSON":       "json",
+  "Lua":        "lua",
+  "Markdown":   ("markdown", "md"),
+  "PowerShell": ("powershell", "posh"),
+  "Python":     ("python", "py"),
+  "Rust":       ("rust", "rs"),
+  "SCSS":       "scss",
+  "Shell":      ("bash", "sh", "shell"),
+  "Slang":      "slang",
+  "SQL":        "sql",
+  "TypeScript": ("typescript", "ts"),
+  "XML":        "xml",
+  "YAML":       ("yaml", "yml")
+);
+
+// The caption belongs to the box around the <pre>, so it doesn't scroll along
+// with the code.
+div.highlighter-rouge,
+figure.highlight {
+  margin-bottom: 1.5rem;
+
+  .highlight,
+  pre {
+    margin-bottom: 0;
+  }
+
+  &::after {
+    display: block;
+    margin-top: 0.5rem;
+    color: $grey-color;
+    font-size: 14px;
+  }
+}
+
+@each $caption, $names in $code-captions {
+  @each $name in $names {
+    div.highlighter-rouge[class~="language-#{$name}"]::after,
+    figure.highlight:has(code[class~="language-#{$name}"])::after {
+      content: $caption;
+    }
+  }
+}
+
+// Put {: data-caption="Output"} on the line after a code block to write its
+// caption yourself.
+div.highlighter-rouge[data-caption]::after {
+  content: attr(data-caption);
+}
+
 // Syntax colors in the dark theme. The light ones come from Minima
 // (minima/_syntax-highlighting.scss), which also makes some of these bold.
 [data-theme="dark"] .highlight {
@@ -1304,6 +1396,26 @@ pre {
   color: $grey-color;
   font-size: 0.9rem;
   text-align: center;
+}
+
+// The dependencies (_data/dependencies.yml): the last line of the page, smaller,
+// and with links as gray as the text.
+.footer-dependencies {
+  flex-basis: 100%;
+  margin: 0;
+  color: $grey-color;
+  font-size: 0.8rem;
+  text-align: center;
+
+  a,
+  a:visited {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: $text-color;
+  }
 }
 
 

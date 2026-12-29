@@ -6,8 +6,9 @@ description: Vectors, the dot and cross product, and matrices as moves of space.
 tags: [Maths, Vectors, Matrices]
 thumbnail: /assets/articles/linear-algebra/thumbnail.svg
 thumbnail_alt: A grid stretched and sheared by a matrix, with the matrix's two columns drawn as arrows
+archived: true
 date: 2026-12-20
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 math: true  # loads MathJax, so the LaTeX formulas below show as math
 ---
 
